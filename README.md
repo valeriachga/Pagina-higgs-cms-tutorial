@@ -1,7 +1,7 @@
-# El bosón de Higgs con CMS Open Data: tutorial interactivo
+# El bosón de Higgs con CMS Open Data: tutorial interactivo 
 
 **Autor:** Valeria Rocha Garcia. Esta página es el producto de sus prácticas profesionales,
-con la asesoría de Isabel Pedraza.
+con la asesoría de Dr. Isabel Pedraza.
 
 Página web educativa (nivel preparatoria) para buscar el bosón de Higgs en el canal H → ZZ → 4 leptones
 con datos abiertos de CMS de 2012.
