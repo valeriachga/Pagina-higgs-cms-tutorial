@@ -1,41 +1,37 @@
-# El bosón de Higgs con CMS Open Data: tutorial interactivo 
+# Higgs Adventure + El Higgs en CMS Open Data
 
-**Autor:** Valeria Rocha Garcia. Esta página es el producto de sus prácticas profesionales,
-con la asesoría de Dr. Isabel Pedraza.
+Sitio educativo en español que une dos proyectos en una sola ruta de aprendizaje:
 
-Página web educativa (nivel preparatoria) para buscar el bosón de Higgs en el canal H → ZZ → 4 leptones
-con datos abiertos de CMS de 2012.
+| Página | Qué contiene | Origen |
+|---|---|---|
+| `index.html` | Portal: presenta las dos partes y la ruta de 8 pasos | Nuevo (versión combinada) |
+| `aventura.html` | **Parte 1 · Aventura del Modelo Estándar**: introducción interactiva, Modelo Estándar, minijuegos y módulo del Higgs | [Higgs Adventure](https://github.com/eslifelipe52/Higgs-Adventure) (antes `index.html`) |
+| `analisis.html` | **Parte 2 · El Higgs en CMS Open Data**: LHC y CMS, masa invariante, Monte Carlo y reto de cortes con datos reales | [Pagina-higgs-cms-tutorial](https://github.com/valeriachga/Pagina-higgs-cms-tutorial) (antes `index.html`) |
 
-## Contenido del repositorio
+## Qué se cambió para combinarlos
 
-| Ruta | Para qué sirve |
-|---|---|
-| `index.html` | La página web completa (HTML + JavaScript). Todo el cálculo lo hace el navegador. |
-| `web_data/muestra_eventos.csv.gz` | Muestra reducida (una fila por evento) que lee la página. **Es lo único de datos que necesita.** |
-| `imagenes/` | Ilustraciones de la página (PNG), generadas con IA por Claude (Anthropic). |
-| `scripts/` | Código del análisis: `02_cutflow.py`, `03_grafica_final.py`, `preparar_muestra.py` (genera la muestra) y `generar_imagenes.py` (genera las ilustraciones). |
-| `resultados/` | Gráficas y tablas del análisis (opcional). Si existe `resultados/grafica_final.png`, la página la muestra en "Resultado final". |
-| `requirements.txt` | Librerías de Python para los scripts (la página no las necesita). |
+- **Diseño común:** las tres páginas usan los colores y tipografías de Higgs Adventure (fondo espacial, Orbitron + Exo 2,
+  cian para la Aventura y dorado para el Análisis CMS). Lo compartido está en `css/comun.css`.
+- **Navegación compartida:** misma barra superior en las tres páginas (Inicio · Aventura · Análisis CMS); el logo regresa al portal.
+- **Aventura (`aventura.html`):** botón «Análisis CMS» en la barra, atajo en la portada, nota en el mapa de etapas y una
+  tarjeta al final de «Historia y Descubrimiento» del módulo Higgs que lleva al reto con datos de CMS.
+  Los añadidos están en `css/puente.css`, `js/higgs-screen.js` y `js/intro.js` (marcados con «Sitio combinado»).
+  La lógica de juego, progreso y desbloqueos no se tocó.
+- **Análisis (`analisis.html`):** CSS pasado al tema oscuro (gráficas e ilustraciones van en láminas claras para que se lean
+  igual que antes), «Fundamentos» presentado como repaso rápido con enlaces a la Aventura, fila opcional en la hoja de ruta,
+  recuadro en el menú lateral y crédito a Higgs Adventure. El análisis y los cortes no cambiaron.
 
-Los CSV completos (varios GB) **no están en este repositorio**: se descargan desde Google Drive
-(el enlace aparece en la sección "Descarga de datos" de la página).
-
-## Cómo se publica en un servidor
-
-La página es estática: no necesita Python ni nada instalado en el servidor. Basta con copiar
-a una carpeta que publique el servidor web (Apache, nginx, etc.), con la misma estructura:
+## Estructura
 
 ```
-index.html
-imagenes/
-web_data/muestra_eventos.csv.gz
-resultados/grafica_final.png   (opcional)
+index.html  aventura.html  analisis.html
+css/  js/  assets/  minijuegos/      ← Higgs Adventure (+ css/comun.css y css/puente.css nuevos)
+imagenes/  web_data/  scripts/       ← El Higgs en CMS Open Data
 ```
 
-## Cómo verla en tu computadora
+## Cómo verlo en tu computadora
 
-Abrir `index.html` con doble clic **no funciona**: el navegador no deja leer la muestra de datos
-desde archivos locales. Hay que abrir un servidor local en la carpeta del repositorio:
+El análisis lee `web_data/muestra_eventos.csv.gz`, así que hay que usar un servidor local (con doble clic no funciona):
 
 ```bash
 python -m http.server 8000
@@ -43,23 +39,10 @@ python -m http.server 8000
 
 y entrar a http://localhost:8000
 
-## Regenerar los archivos (opcional)
-
-Solo si se tienen los CSV completos en una carpeta `data/` junto a `scripts/`:
-
-```bash
-pip install -r requirements.txt
-python scripts/preparar_muestra.py     # crea web_data/muestra_eventos.csv.gz
-python scripts/generar_imagenes.py     # crea las imágenes en imagenes/
-```
-
-Los valores de los cortes oficiales están al inicio del código JavaScript de `index.html`
-(sección "1. LOS CORTES") y son los mismos que en `scripts/02_cutflow.py`.
+Los README originales de cada proyecto están en `README-aventura.md` y `README-analisis.md`.
 
 ## Créditos
 
-- Autor: Valeria Rocha Garcia. Producto de sus prácticas profesionales, con la asesoría de Isabel Pedraza.
+- Aventura del Modelo Estándar: proyecto Higgs Adventure.
+- El Higgs en CMS Open Data: Valeria Rocha Garcia, producto de sus prácticas profesionales con la asesoría de Isabel Pedraza.
 - Datos: colaboración CMS, [CERN Open Data](https://opendata.cern.ch/record/12360), licencia CC0.
-- Análisis basado en: CMS Collaboration, *Observation of a new boson at a mass of 125 GeV*, arXiv:1207.7235.
-- Las ilustraciones son esquemas generados con inteligencia artificial por Claude (Anthropic) para esta página;
-  cada imagen lo indica en su esquina inferior. No son imágenes reales de CMS ni están a escala.

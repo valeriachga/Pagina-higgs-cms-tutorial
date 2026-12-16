@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Higgs Adventure — Aventura del Modelo Estándar</title>
+  <meta name="claude:search" content="Aventura interactiva en español para aprender el Modelo Estándar de partículas con una introducción, una tabla de partículas y minijuegos que desbloquean etapas hasta el bosón de Higgs. Forma parte de un sitio que también incluye un análisis de datos reales de CMS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS — un archivo por sección -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/modelo-estandar.css">
+  <link rel="stylesheet" href="css/detail.css">
+  <link rel="stylesheet" href="css/higgs.css">
+  <link rel="stylesheet" href="css/higgs-screen.css">
+  <link rel="stylesheet" href="css/perfil.css">
+  <link rel="stylesheet" href="css/progreso.css">
+  <link rel="stylesheet" href="css/calculadora.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="minijuegos/css/minijuegos.css">
+  <link rel="stylesheet" href="minijuegos/css/minijuego-carga-color.css">
+  <link rel="stylesheet" href="minijuegos/css/minijuego-carga-electrica.css">
+  <link rel="stylesheet" href="minijuegos/css/minijuego-spin.css">
+  <link rel="stylesheet" href="minijuegos/css/minijuego-masa.css">
+  <link rel="stylesheet" href="minijuegos/css/minijuego-decaimiento.css">
+  <link rel="stylesheet" href="minijuegos/css/minijuego-rayos-cosmicos.css">
+  <link rel="stylesheet" href="minijuegos/css/minijuego-foton.css">
+  <!-- Va al final a propósito: define el estado de las pestañas de etapa
+       bloqueadas y debe poder ganar por orden a las hojas anteriores. -->
+  <link rel="stylesheet" href="css/bloqueo-etapas.css">
+  <!-- Sitio combinado: enlaces hacia el portal y el análisis de CMS -->
+  <link rel="stylesheet" href="css/puente.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Estrellas de fondo -->
+  <div class="stars" id="stars"></div>
+
+  <!-- ── NAVEGACIÓN ── -->
+  <nav class="nav">
+    <a class="logo" href="index.html" title="Ir al inicio del sitio">HIGGS <span>ADVENTURE</span></a>
+    <div class="nav-btns">
+      <button class="nav-btn active" id="btn-home"  onclick="showScreen('home')">Aventura</button>
+      <button class="nav-btn"        id="btn-intro" onclick="showScreen('intro')">Introducción</button>
+      <button class="nav-btn"        id="btn-me"    onclick="showScreen('me')">Modelo Estándar</button>
+      <button class="nav-btn" id="btn-higgs" onclick="showScreen('higgs')">⚛ Higgs</button>
+      <!-- Sitio combinado: la segunda parte (análisis con datos reales de CMS) -->
+      <a class="nav-btn nav-cms" href="analisis.html" title="Busca el Higgs en datos reales del experimento CMS">Análisis CMS →</a>
+      <!-- La calculadora flotante ya no vive en la nav: solo se abre desde
+           los minijuegos en los que hay que hacer cuentas. -->
+    </div>
+  </nav>
+
+  <!-- ── PANTALLA: INICIO ── -->
+  <div class="screen active" id="screen-home">
+    <canvas id="geo-canvas"></canvas>
+    <div id="sphere-wrap">
+      <canvas id="sphere-canvas" width="380" height="380"></canvas>
+    </div>
+    <div class="home-title">HIGGS ADVENTURE</div>
+    <div class="home-sub">Aventura por el Modelo Estándar</div>
+    <p class="home-desc">
+      Desde el mundo que ves hasta las partículas más pequeñas del universo.<br>
+      Descubre los <em>quarks, leptones y bosones</em> que forman toda la materia,<br>
+      y desbloquea el misterioso <em>Bosón de Higgs</em>.
+    </p>
+    <button class="start-btn" onclick="abrirMapaEtapas()">Comenzar exploración →</button>
+    <!-- Sitio combinado: atajo a la segunda parte -->
+    <a class="home-puente" href="analisis.html">¿Ya conoces las partículas? Busca el Higgs en datos reales de CMS →</a>
+  </div>
+
+  <!-- ── PANTALLA: INTRODUCCIÓN ── -->
+  <div class="screen" id="screen-intro">
+    <div class="intro-stage" id="intro-stage"></div>
+  </div>
+
+  <!-- ── PANTALLA: MODELO ESTÁNDAR ── -->
+  <div class="screen" id="screen-me">
+    <div class="me-title">— Modelo Estándar de Partículas Elementales —</div>
+    <div class="me-hint">▸ Haz clic en una partícula para saber más de ella</div>
+    <div class="me-grid-wrap" id="me-grid"></div>
+    <div class="me-legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--quark)"></div>
+        <span>Quarks</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--lepton)"></div>
+        <span>Leptones</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--boson)"></div>
+        <span>Bosones de gauge</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--gold)"></div>
+        <span>Bosón de Higgs</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:rgba(50,70,100,0.6)"></div>
+        <span>Bloqueado</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PANTALLA: DETALLE DE PARTÍCULA ── -->
+  <div class="screen" id="screen-detail">
+    <!-- La ficha va dentro de una ventana centrada (ver css/detail.css) -->
+    <div class="detail-window">
+      <button class="detail-cerrar" onclick="showScreen('me')" title="Cerrar y volver al Modelo Estándar">✕ Cerrar</button>
+      <div class="detail-main" id="detail-main"></div>
+    </div>
+  </div>
+
+  <!-- ── PANTALLA: HIGGS ── -->
+  <div class="screen" id="screen-higgs">
+    <!-- Contenido generado por js/higgs-screen.js al llamar initHiggsScreen() -->
+  </div>
+
+</div><!-- #app -->
+
+<!-- ── JAVASCRIPT — orden importa ── -->
+<script src="js/firebase-config.js"></script> <!-- Configuración de Firebase (sin secretos) -->
+<script src="js/progreso.js"></script>   <!-- Progreso, desbloqueos y logros (PRIMERO) -->
+<script src="js/data.js"></script>       <!-- Datos de partículas y textos -->
+<script src="js/navigation.js"></script> <!-- showScreen(), estrellas -->
+<script src="js/intro.js"></script>      <!-- Pantalla de introducción -->
+<script src="js/modelo-estandar.js"></script> <!-- Grid del ME -->
+<script src="js/detail.js"></script>     <!-- Panel de partícula -->
+<script src="js/higgs-screen.js"></script>  <!-- Pantalla del Bosón de Higgs -->
+<script src="js/home-sphere.js"></script><!-- Canvas: esfera energética -->
+<script src="js/home-geo.js"></script>
+<script src="js/perfil.js"></script>        <!-- Panel de perfil y logros -->
+<script src="js/calculadora.js"></script>   <!-- Calculadora científica flotante -->
+
+<!-- MINIJUEGOS -->
+<script src="minijuegos/js/data-minijuegos.js"></script>
+<script src="minijuegos/js/minijuego-carga-color.js"></script>
+<script src="minijuegos/js/minijuego-carga-electrica.js"></script>
+<script src="minijuegos/js/minijuego-spin.js"></script>
+<script src="minijuegos/js/minijuego-masa.js"></script>
+<script src="minijuegos/js/minijuego-decaimiento.js"></script>
+<script src="minijuegos/js/minijuego-rayos-cosmicos.js"></script>
+<script src="minijuegos/js/minijuego-foton.js"></script>
+<script src="minijuegos/js/minijuegos.js"></script>
+
+<!-- AUTENTICACIÓN — se carga como módulo porque el SDK de Firebase
+     se distribuye en formato de módulos ES. Si Firebase no está
+     configurado, este archivo lo detecta y no hace nada: el sitio
+     sigue funcionando con el progreso local de siempre. -->
+<script type="module" src="js/auth.js"></script>
+
+<script>
+  window.addEventListener('load', () => {
+    initMinijuegos();
+    initPerfil();
+  });
+</script>
+
+</body>
+</html>

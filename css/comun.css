@@ -1,0 +1,81 @@
+/* ══════════════════════════════════════════
+   css/comun.css
+   Estilos compartidos por las tres páginas del sitio combinado:
+     index.html (portal), aventura.html (Higgs Adventure) y analisis.html (CMS Open Data).
+   Los colores son los mismos de css/base.css para que todo se vea como un solo sitio.
+   ══════════════════════════════════════════ */
+
+:root {
+  --bg:       #050a14;
+  --bg2:      #0a1628;
+  --bg3:      #0f1e3a;
+  --accent:   #00e5ff;
+  --accent2:  #7c4dff;
+  --accent3:  #ff6d00;
+  --text:     #e0f0ff;
+  --text2:    #9dbfdf;
+  --gold:     #ffd740;
+  --borde-c:  rgba(0,229,255,0.18);
+  --alto-barra: 56px;
+  color-scheme: dark;
+}
+
+/* ── Barra superior (misma estética que la nav de Higgs Adventure) ── */
+.barra {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  height: var(--alto-barra); padding: 0 24px;
+  background: rgba(5,10,20,0.94);
+  border-bottom: 1px solid var(--borde-c);
+  backdrop-filter: blur(10px);
+}
+.barra-logo {
+  font-family: 'Orbitron', monospace; font-size: 17px; font-weight: 900; letter-spacing: 3px;
+  text-decoration: none; white-space: nowrap;
+  background: linear-gradient(90deg, #4fc3f7 0%, #7c4dff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.barra-logo span {
+  background: linear-gradient(90deg, #7c4dff 0%, #b47fff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.barra-links { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.barra-links a {
+  font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  padding: 8px 16px; border-radius: 4px; text-decoration: none; white-space: nowrap;
+  border: 1px solid rgba(0,229,255,0.28); color: var(--text2); transition: all .2s;
+}
+.barra-links a:hover, .barra-links a.activo {
+  border-color: var(--accent); color: var(--accent);
+  background: rgba(0,229,255,0.08); box-shadow: 0 0 14px rgba(0,229,255,0.22);
+}
+.barra-links a.cms:hover, .barra-links a.cms.activo {
+  border-color: var(--gold); color: var(--gold);
+  background: rgba(255,215,64,0.08); box-shadow: 0 0 14px rgba(255,215,64,0.2);
+}
+@media (max-width: 600px) {
+  .barra { padding: 0 12px; }
+  .barra-logo { font-size: 14px; letter-spacing: 2px; }
+  .barra-links a { padding: 7px 10px; font-size: 11px; }
+}
+
+/* ── Botones ── */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  font-family: 'Orbitron', monospace; font-size: 13px; font-weight: 700; letter-spacing: 1px;
+  padding: 12px 26px; border-radius: 4px; text-decoration: none; cursor: pointer;
+  border: 1px solid var(--accent); color: var(--accent); background: rgba(0,229,255,0.08);
+  transition: all .25s;
+}
+.boton:hover { background: rgba(0,229,255,0.18); box-shadow: 0 0 28px rgba(0,229,255,0.35); transform: translateY(-1px); }
+.boton.secundario { border-color: rgba(124,77,255,.6); color: #c9b5ff; background: rgba(124,77,255,.1); }
+.boton.secundario:hover { box-shadow: 0 0 28px rgba(124,77,255,.35); }
+.boton.dorado { border-color: var(--gold); color: var(--gold); background: rgba(255,215,64,0.08); }
+.boton.dorado:hover { background: rgba(255,215,64,0.16); box-shadow: 0 0 28px rgba(255,215,64,0.3); }
+.boton.chico { min-height: 40px; padding: 8px 16px; font-size: 12px; }
+.boton:focus-visible, .barra-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ── Pie del sitio ── */
+.pie-sitio { padding: 32px 0 40px; border-top: 1px solid var(--borde-c); color: var(--text2); font-size: 15px; }
+.pie-sitio p { margin: 6px 0; }
+.pie-sitio b { color: var(--text); font-weight: 600; }

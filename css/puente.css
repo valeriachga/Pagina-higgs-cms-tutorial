@@ -1,0 +1,65 @@
+/* ══════════════════════════════════════════
+   css/puente.css
+   Añadidos de la versión combinada a Higgs Adventure (aventura.html):
+   enlaces al portal (index.html) y al análisis de CMS (analisis.html).
+   No cambia nada del diseño original; solo agrega piezas nuevas.
+   ══════════════════════════════════════════ */
+
+/* El logo ahora es un enlace al portal */
+a.logo { text-decoration: none; cursor: pointer; }
+
+/* Botón «Análisis CMS» en la nav: mismo estilo que .nav-btn, en dorado */
+a.nav-btn.nav-cms {
+  display: inline-flex; align-items: center; text-decoration: none;
+  border-color: rgba(255,215,64,0.4); color: var(--gold);
+}
+a.nav-btn.nav-cms:hover {
+  border-color: var(--gold); color: var(--gold);
+  background: rgba(255,215,64,0.08); box-shadow: 0 0 14px rgba(255,215,64,0.22);
+}
+
+/* La nav tiene ahora más botones: en pantallas angostas se desplaza de lado */
+@media (max-width: 1100px) {
+  .nav { gap: 14px; padding: 0 14px; }
+  .nav-btns { overflow-x: auto; scrollbar-width: none; }
+  .nav-btn { padding: 8px 12px; white-space: nowrap; flex: none; }
+}
+@media (max-width: 640px) {
+  .logo { font-size: 13px; letter-spacing: 1px; flex: none; }
+}
+
+/* Atajo bajo el botón de la portada */
+.home-puente {
+  display: inline-block; margin-top: 18px;
+  font-size: 15px; color: var(--gold); text-decoration: none;
+  border-bottom: 1px dashed rgba(255,215,64,0.45);
+}
+.home-puente:hover { border-bottom-style: solid; }
+
+/* Nota extra en el mapa de etapas */
+.mapa-nota-cms { margin-top: 10px; }
+.mapa-nota-cms a { color: var(--gold); }
+
+/* Tarjeta al final de «Historia y Descubrimiento» del módulo Higgs */
+.higgs-cms-puente {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px;
+  margin: 34px auto 10px; max-width: 1100px; padding: 24px 28px; text-align: left;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255,215,64,0.09), rgba(0,229,255,0.05));
+  border: 1px solid rgba(255,215,64,0.35);
+}
+.hcp-texto { flex: 1 1 420px; }
+.hcp-titulo {
+  font-family: 'Orbitron', monospace; font-size: 19px; font-weight: 700;
+  color: var(--gold); margin-bottom: 8px;
+}
+.hcp-texto p { font-size: 16px; line-height: 1.65; color: var(--text); }
+.hcp-botones { display: flex; flex-direction: column; gap: 10px; flex: 0 1 auto; }
+.hcp-btn {
+  font-family: 'Orbitron', monospace; font-size: 12.5px; font-weight: 700; letter-spacing: 1px;
+  padding: 12px 20px; border-radius: 4px; text-decoration: none; text-align: center;
+  border: 1px solid var(--gold); color: var(--gold); background: rgba(255,215,64,0.08);
+  transition: all .2s;
+}
+.hcp-btn:hover { background: rgba(255,215,64,0.18); box-shadow: 0 0 24px rgba(255,215,64,0.3); }
+.hcp-btn.sec { border-color: rgba(0,229,255,0.45); color: var(--accent); background: transparent; }

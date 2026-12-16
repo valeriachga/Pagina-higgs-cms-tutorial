@@ -1,0 +1,300 @@
+/* ══════════════════════════════════════════
+   css/auth.css
+   Pantalla de acceso (entrar / crear cuenta),
+   botón de cuenta en la navegación y sección
+   de cuenta dentro del panel de perfil.
+   ══════════════════════════════════════════ */
+
+/* ════════════════════════════════════════
+   BOTÓN DE CUENTA EN LA NAV
+   ════════════════════════════════════════ */
+#btn-cuenta {
+  font-family: 'Orbitron', monospace;
+  font-size: 12px; letter-spacing: 1px; font-weight: 700;
+  padding: 8px 14px; border-radius: 4px; cursor: pointer;
+  text-transform: uppercase; transition: all 0.2s;
+  background: transparent;
+  border: 1px solid rgba(0,229,255,0.28);
+  color: var(--text2);
+  max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#btn-cuenta:hover {
+  border-color: var(--accent); color: var(--accent);
+  background: rgba(0,229,255,0.08);
+}
+#btn-cuenta.conectado {
+  border-color: rgba(0,229,255,0.5);
+  color: var(--accent);
+}
+#btn-cuenta.invitado {
+  border-color: rgba(255,215,64,0.4);
+  color: rgba(255,215,64,0.9);
+}
+
+/* ════════════════════════════════════════
+   OVERLAY DE ACCESO
+   ════════════════════════════════════════ */
+.auth-overlay {
+  position: fixed; inset: 0; z-index: 400;
+  background: rgba(2,0,12,0.9);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  animation: auth-in 0.25s ease;
+}
+.auth-overlay.hidden { display: none; }
+
+@keyframes auth-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.auth-card {
+  position: relative;
+  width: 100%; max-width: 420px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: linear-gradient(160deg, rgba(14,8,40,0.99), rgba(5,2,18,0.99));
+  border: 1px solid rgba(0,229,255,0.3);
+  border-radius: 16px;
+  padding: 46px 32px 26px;
+  box-shadow: 0 0 70px rgba(0,229,255,0.1), 0 20px 60px rgba(0,0,0,0.7);
+  clip-path: polygon(0 14px,14px 0,calc(100% - 14px) 0,100% 14px,
+                     100% calc(100% - 14px),calc(100% - 14px) 100%,
+                     14px 100%,0 calc(100% - 14px));
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,229,255,0.2) transparent;
+}
+
+.auth-cerrar {
+  /* El botón va en su propio espacio arriba: la tarjeta le deja sitio con
+     padding-top para que no se monte sobre el logo. */
+  position: absolute; top: 12px; right: 18px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px;
+  background: rgba(239,83,80,0.14);
+  border: 1px solid rgba(239,83,80,0.5);
+  color: #ff8585;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  border-radius: 6px; cursor: pointer; transition: all 0.2s;
+  line-height: 1;
+}
+.auth-cerrar:hover {
+  background: rgba(239,83,80,0.3);
+  border-color: #ff6b6b; color: #fff;
+  box-shadow: 0 0 14px rgba(239,83,80,0.45);
+}
+
+.auth-logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 16.5px; font-weight: 900; letter-spacing: 3px;
+  text-align: center; margin-bottom: 4px;
+  background: linear-gradient(90deg, #4fc3f7 0%, #7c4dff 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.auth-sub {
+  text-align: center; font-size: 13px; color: var(--text2);
+  margin-bottom: 20px;
+}
+
+/* ── Pestañas ── */
+.auth-tabs { display: flex; gap: 6px; margin-bottom: 18px; }
+.auth-tab {
+  flex: 1; padding: 9px 6px; cursor: pointer; transition: all 0.2s;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  background: transparent; color: var(--text2);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+}
+.auth-tab:hover { color: var(--accent); border-color: rgba(0,229,255,0.35); }
+.auth-tab.active {
+  color: var(--accent); border-color: rgba(0,229,255,0.5);
+  background: rgba(0,229,255,0.08);
+}
+
+/* ── Campos ── */
+.auth-campo { margin-bottom: 13px; }
+.auth-campo label {
+  display: block; margin-bottom: 5px;
+  font-size: 12px; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.8px;
+}
+.auth-campo input {
+  width: 100%; box-sizing: border-box;
+  padding: 10px 12px;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  color: var(--text); font-size: 14.5px;
+  font-family: 'Exo 2', sans-serif;
+  transition: border-color 0.2s;
+}
+.auth-campo input:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,229,255,0.1);
+}
+.auth-campo .auth-ayuda {
+  font-size: 12px; color: var(--text2); margin-top: 4px; line-height: 1.4;
+}
+
+/* ── Botón principal ── */
+.auth-btn {
+  width: 100%; padding: 11px; margin-top: 4px;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+  border-radius: 6px; cursor: pointer; transition: all 0.2s;
+  background: rgba(0,229,255,0.12);
+  border: 1px solid rgba(0,229,255,0.5);
+  color: var(--accent);
+}
+.auth-btn:hover:not(:disabled) {
+  background: rgba(0,229,255,0.2);
+  box-shadow: 0 0 20px rgba(0,229,255,0.25);
+}
+.auth-btn:disabled { opacity: 0.5; cursor: wait; }
+
+.auth-btn-sec {
+  background: transparent;
+  border-color: rgba(255,255,255,0.15);
+  color: var(--text2);
+}
+.auth-btn-sec:hover {
+  background: rgba(255,255,255,0.05) !important;
+  border-color: rgba(255,255,255,0.3) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+
+/* ── Enlaces auxiliares ── */
+.auth-enlaces {
+  display: flex; justify-content: space-between;
+  gap: 10px; margin-top: 12px; flex-wrap: wrap;
+}
+.auth-enlace {
+  font-size: 12.5px; color: var(--text2);
+  background: none; border: none; padding: 0;
+  cursor: pointer; text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auth-enlace:hover { color: var(--accent); }
+
+/* ── Separador ── */
+.auth-sep {
+  display: flex; align-items: center; gap: 10px;
+  margin: 18px 0 14px;
+  font-size: 12px; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.auth-sep::before, .auth-sep::after {
+  content: ''; flex: 1; height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+
+/* ── Mensajes ── */
+.auth-msg {
+  margin-top: 14px; padding: 9px 12px;
+  border-radius: 6px; font-size: 13px; line-height: 1.5;
+  display: none;
+}
+.auth-msg.visible { display: block; }
+.auth-msg.error {
+  background: rgba(255,82,82,0.1);
+  border: 1px solid rgba(255,82,82,0.35);
+  color: #ff8a80;
+}
+.auth-msg.ok {
+  background: rgba(0,229,255,0.08);
+  border: 1px solid rgba(0,229,255,0.35);
+  color: var(--accent);
+}
+.auth-msg.info {
+  background: rgba(255,215,64,0.07);
+  border: 1px solid rgba(255,215,64,0.3);
+  color: rgba(255,215,64,0.9);
+}
+
+.auth-nota {
+  margin-top: 16px; padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  font-size: 12px; color: var(--text2);
+  line-height: 1.55; text-align: center;
+}
+
+/* Dónde se guardan las cuentas (Firebase). Va siempre visible, debajo de la
+   nota variable, con un tono más discreto. */
+.auth-nota-db {
+  margin-top: 10px; padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  font-size: 12px; color: rgba(160,180,210,0.72);
+  line-height: 1.55; text-align: center;
+}
+.auth-nota-db strong { color: rgba(0,229,255,0.85); font-weight: 700; }
+
+/* ════════════════════════════════════════
+   SECCIÓN DE CUENTA EN EL PERFIL
+   ════════════════════════════════════════ */
+.perfil-cuenta {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 8px;
+  border: 1px solid rgba(0,229,255,0.2);
+  background: rgba(0,229,255,0.04);
+  margin-bottom: 10px;
+}
+.perfil-cuenta.invitado {
+  border-color: rgba(255,215,64,0.28);
+  background: rgba(255,215,64,0.05);
+}
+.perfil-cuenta-icono { font-size: 20px; flex-shrink: 0; }
+.perfil-cuenta-info { flex: 1; min-width: 0; }
+.perfil-cuenta-titulo {
+  font-family: 'Orbitron', monospace;
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text); margin-bottom: 2px;
+}
+.perfil-cuenta-detalle {
+  font-size: 12px; color: var(--text2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.perfil-cuenta-btns { display: flex; flex-direction: column; gap: 6px; }
+.perfil-cuenta-btn {
+  width: 100%; padding: 7px; border-radius: 5px; cursor: pointer;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase;
+  background: transparent; color: var(--accent);
+  border: 1px solid rgba(0,229,255,0.3);
+  transition: all 0.2s;
+}
+.perfil-cuenta-btn:hover { background: rgba(0,229,255,0.1); }
+.perfil-cuenta-btn.peligro {
+  color: rgba(255,82,82,0.8);
+  border-color: rgba(255,82,82,0.28);
+}
+.perfil-cuenta-btn.peligro:hover { background: rgba(255,82,82,0.08); }
+
+/* Aviso de que Firebase aún no está configurado */
+.perfil-cuenta-aviso {
+  font-size: 12px; line-height: 1.5;
+  color: var(--text2); font-style: italic;
+  padding: 8px 0 0;
+}
+
+/* ════════════════════════════════════════
+   AVISO DE FALLO AL SINCRONIZAR
+   Aparece cuando Firestore rechaza guardar
+   (por ejemplo, si faltan las reglas).
+   ════════════════════════════════════════ */
+.perfil-sync-error {
+  margin-top: 10px; padding: 9px 11px;
+  border-radius: 7px; font-size: 12.5px; line-height: 1.5;
+  background: rgba(255,82,82,0.09);
+  border: 1px solid rgba(255,82,82,0.4);
+  color: #ff8a80;
+}
+.perfil-sync-error b { color: #ff5252; }
+.perfil-sync-nota {
+  display: block; margin-top: 5px;
+  color: var(--text2); font-size: 12px; font-style: italic;
+}

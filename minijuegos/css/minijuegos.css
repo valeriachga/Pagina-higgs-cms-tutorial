@@ -1,0 +1,394 @@
+/* ══════════════════════════════════════════
+   minijuegos/css/minijuegos.css
+   Estilos del hub de minijuegos.
+   Estética retro pixel-art integrada con
+   la paleta sci-fi de la página.
+   ══════════════════════════════════════════ */
+
+/* ── Fuente retro (pixel) ── */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.retro-text {
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 1px;
+}
+
+/* ════════════════════════════════════════
+   BOTÓN ARCADE FLOTANTE
+   ════════════════════════════════════════ */
+.arcade-btn {
+  position: absolute;
+  /* A media altura del borde derecho: se ve al entrar y no tapa el aviso ni
+     la rejilla. Se centra con «top» (no con transform) para no chocar con la
+     animación de flotación, que usa transform. */
+  top: calc(50% - 72px); right: 26px;
+  bottom: auto; left: auto;
+  z-index: 20;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  transition: transform 0.2s;
+  animation: arcade-float 3s ease-in-out infinite;
+  background: transparent;
+}
+.arcade-btn:hover { animation: none; transform: scale(1.1); }
+
+@keyframes arcade-float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.arcade-img {
+  width: 120px; height: 120px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 12px rgba(124,77,255,0.6));
+  display: block;
+  background: transparent;
+}
+
+.arcade-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px; color: var(--accent);
+  text-shadow: 0 0 8px rgba(0,229,255,0.7);
+  letter-spacing: 2px;
+  animation: label-blink 1.8s step-end infinite;
+}
+@keyframes label-blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+/* ════════════════════════════════════════
+   OVERLAY BASE (hub y preview)
+   ════════════════════════════════════════ */
+.mj-overlay {
+  position: absolute; inset: 0;
+  z-index: 50;
+  background: rgba(2, 5, 18, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+}
+.mj-overlay.hidden { display: none; }
+
+/* ════════════════════════════════════════
+   HUB PRINCIPAL
+   ════════════════════════════════════════ */
+.mj-hub-wrap {
+  width: 880px; max-width: 96vw;
+  background: linear-gradient(135deg, rgba(15,10,40,0.98), rgba(8,5,28,0.98));
+  border: 1px solid rgba(124,77,255,0.5);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgba(0,229,255,0.1),
+    0 0 40px rgba(124,77,255,0.2),
+    inset 0 0 60px rgba(0,0,0,0.4);
+  overflow: hidden;
+  /* Esquinas pixel */
+  clip-path: polygon(
+    0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 8px) 100%,
+    8px 100%, 0 calc(100% - 8px)
+  );
+}
+
+/* Header */
+.mj-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(124,77,255,0.3);
+  background: rgba(124,77,255,0.08);
+}
+.mj-title {
+  font-size: 15.5px; color: var(--accent);
+  text-shadow: 0 0 16px rgba(0,229,255,0.5),
+               2px 2px 0 rgba(124,77,255,0.6);
+}
+.mj-close-btn {
+  /* Botón de cerrar de las ventanas: rojo y con texto, para que se vea de
+     un vistazo dónde se cierra. */
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 13px;
+  background: rgba(239,83,80,0.14);
+  border: 1px solid rgba(239,83,80,0.5);
+  color: #ff8585;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  border-radius: 6px; cursor: pointer; transition: all 0.2s;
+  line-height: 1; white-space: nowrap;
+}
+.mj-close-btn:hover {
+  background: rgba(239,83,80,0.3);
+  border-color: #ff6b6b; color: #fff;
+  box-shadow: 0 0 14px rgba(239,83,80,0.45);
+}
+
+/* Body */
+.mj-body {
+  display: flex; height: 480px;
+}
+
+/* ── Sidebar ── */
+.mj-sidebar {
+  width: 210px; flex-shrink: 0;
+  border-right: 1px solid rgba(124,77,255,0.2);
+  padding: 20px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: rgba(0,0,0,0.2);
+}
+
+.mj-sec-btn {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 13.5px; font-weight: 600;
+  padding: 12px 14px; text-align: left;
+  background: rgba(124,77,255,0.07);
+  border: 1px solid rgba(124,77,255,0.2);
+  color: var(--text2); border-radius: 8px;
+  cursor: pointer; transition: all 0.2s;
+  line-height: 1.4;
+}
+.mj-sec-btn:hover {
+  background: rgba(124,77,255,0.15);
+  border-color: var(--sec-color, var(--accent));
+  color: var(--text);
+}
+.mj-sec-btn.active {
+  background: rgba(124,77,255,0.18);
+  border-color: var(--sec-color, var(--accent));
+  color: var(--text);
+  box-shadow: 0 0 12px rgba(124,77,255,0.25);
+}
+
+/* ── Grid de juegos ── */
+.mj-grid-wrap {
+  flex: 1; padding: 20px 24px; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: rgba(124,77,255,0.3) transparent;
+}
+.mj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Card de minijuego */
+.mj-card {
+  background: rgba(20,10,50,0.8);
+  border: 1px solid rgba(124,77,255,0.25);
+  border-radius: 12px;
+  padding: 16px 12px 12px;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  transition: all 0.2s;
+  /* Efecto pixel-corner */
+  clip-path: polygon(
+    0 6px, 6px 0, calc(100% - 6px) 0, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 6px) 100%,
+    6px 100%, 0 calc(100% - 6px)
+  );
+}
+.mj-card:hover {
+  background: rgba(30,15,70,0.95);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(124,77,255,0.3);
+}
+.mj-card.placeholder {
+  border-style: dashed;
+  opacity: 0.45; cursor: default;
+}
+.mj-card.placeholder:hover { transform: none; box-shadow: none; }
+
+.mj-card-img-wrap {
+  width: 110px; height: 110px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.3);
+  border-radius: 8px;
+  border: 1px solid rgba(124,77,255,0.2);
+  overflow: hidden;
+}
+.mj-card-img {
+  image-rendering: pixelated;
+  transition: filter 0.3s;
+}
+
+/* ── Animaciones de los assets ── */
+@keyframes mj-float {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-7px); }
+}
+@keyframes mj-pulse-scale {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+@keyframes mj-sway {
+  0%,100% { transform: rotate(-4deg) translateY(0px); }
+  50%      { transform: rotate(4deg) translateY(-4px); }
+}
+@keyframes mj-blink-glow {
+  0%,100% { filter: brightness(1) drop-shadow(0 0 4px rgba(0,229,255,0.2)); }
+  50%      { filter: brightness(1.15) drop-shadow(0 0 12px rgba(0,229,255,0.6)); }
+}
+@keyframes mj-spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes mj-bounce {
+  0%,100% { transform: translateY(0px) scaleY(1); }
+  40%      { transform: translateY(-8px) scaleY(1.04); }
+  60%      { transform: translateY(-6px) scaleY(0.97); }
+}
+
+/* Asignar animación distinta a cada card por posición */
+.mj-card:nth-child(1)  .mj-card-img-wrap { animation: mj-float       3.2s ease-in-out infinite; }
+.mj-card:nth-child(2)  .mj-card-img-wrap { animation: mj-pulse-scale  2.8s ease-in-out infinite; }
+.mj-card:nth-child(3)  .mj-card-img-wrap { animation: mj-sway         4.0s ease-in-out infinite; }
+.mj-card:nth-child(4)  .mj-card-img-wrap { animation: mj-bounce       3.5s ease-in-out infinite; }
+.mj-card:nth-child(5)  .mj-card-img-wrap { animation: mj-float        4.2s ease-in-out infinite 0.4s; }
+.mj-card:nth-child(6)  .mj-card-img-wrap { animation: mj-blink-glow   2.5s ease-in-out infinite; }
+.mj-card:nth-child(7)  .mj-card-img-wrap { animation: mj-pulse-scale  3.8s ease-in-out infinite 0.6s; }
+.mj-card:nth-child(8)  .mj-card-img-wrap { animation: mj-sway         3.2s ease-in-out infinite 0.2s; }
+.mj-card:nth-child(9)  .mj-card-img-wrap { animation: mj-float        2.9s ease-in-out infinite 0.8s; }
+.mj-card:nth-child(10) .mj-card-img-wrap { animation: mj-bounce       4.1s ease-in-out infinite 0.3s; }
+.mj-card:nth-child(11) .mj-card-img-wrap { animation: mj-blink-glow   3.3s ease-in-out infinite 0.5s; }
+.mj-card:nth-child(12) .mj-card-img-wrap { animation: mj-spin-slow   12.0s linear      infinite; }
+
+/* Al hacer hover sobre la card, pausar la animación del wrapper
+   y hacer zoom suave al canvas */
+.mj-card:hover .mj-card-img-wrap {
+  animation-play-state: paused;
+}
+.mj-card:hover .mj-card-img {
+  filter: brightness(1.15) drop-shadow(0 0 10px rgba(0,229,255,0.5));
+  transform: scale(1.06);
+}
+
+.mj-card-nombre {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--text); text-align: center; line-height: 1.3;
+}
+
+/* ════════════════════════════════════════
+   PREVIEW DE JUEGO
+   ════════════════════════════════════════ */
+.mj-preview-wrap {
+  width: 680px; max-width: 94vw;
+  background: linear-gradient(135deg, rgba(12,8,35,0.99), rgba(6,4,22,0.99));
+  border: 1px solid rgba(0,229,255,0.35);
+  border-radius: 16px;
+  box-shadow: 0 0 60px rgba(0,229,255,0.15);
+  padding: 28px;
+  position: relative;
+  clip-path: polygon(
+    0 10px, 10px 0, calc(100% - 10px) 0, 100% 10px,
+    100% calc(100% - 10px), calc(100% - 10px) 100%,
+    10px 100%, 0 calc(100% - 10px)
+  );
+}
+
+.mj-back-btn {
+  font-family: 'Orbitron', monospace;
+  font-size: 12px; letter-spacing: 1px;
+  background: transparent; border: 1px solid rgba(0,229,255,0.25);
+  color: var(--text2); padding: 6px 14px; border-radius: 4px;
+  cursor: pointer; transition: all 0.2s; margin-bottom: 20px;
+  display: inline-block;
+}
+.mj-back-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.mj-preview-wrap > .mj-close-btn {
+  position: absolute; top: 16px; right: 16px;
+}
+
+.mj-preview-body {
+  display: flex; gap: 28px; align-items: flex-start;
+}
+
+.mj-preview-img-col {
+  flex-shrink: 0;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(124,77,255,0.2);
+  border-radius: 12px; padding: 12px;
+  display: flex; align-items: center; justify-content: center;
+  animation: mj-float 3.5s ease-in-out infinite;
+}
+.mj-preview-canvas {
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 10px rgba(0,229,255,0.25));
+}
+
+.mj-preview-info-col {
+  flex: 1; display: flex; flex-direction: column; gap: 14px;
+}
+
+.mj-preview-title {
+  font-size: 14.5px; color: var(--accent);
+  text-shadow: 0 0 12px rgba(0,229,255,0.4),
+               2px 2px 0 rgba(124,77,255,0.5);
+  line-height: 1.6;
+}
+
+.mj-preview-desc {
+  font-size: 14.5px; color: var(--text2); line-height: 1.75;
+}
+
+.estado-ready { color: #00e676; font-size: 13.5px; font-weight: 600; }
+.estado-soon  { color: rgba(255,215,64,0.7); font-size: 13.5px; }
+
+/* Botón JUGAR — estética retro */
+.mj-jugar-btn {
+  font-size: 13.5px; letter-spacing: 2px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(124,77,255,0.2));
+  border: 2px solid var(--accent);
+  color: var(--accent); border-radius: 4px; cursor: pointer;
+  transition: all 0.2s; width: fit-content;
+  /* Pixel shadow */
+  box-shadow: 3px 3px 0 rgba(124,77,255,0.5);
+  clip-path: polygon(
+    0 4px, 4px 0, calc(100% - 4px) 0, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) 100%,
+    4px 100%, 0 calc(100% - 4px)
+  );
+}
+.mj-jugar-btn:hover:not(:disabled) {
+  background: rgba(0,229,255,0.25);
+  box-shadow: 4px 4px 0 rgba(124,77,255,0.7),
+              0 0 20px rgba(0,229,255,0.3);
+  transform: translate(-1px, -1px);
+}
+.mj-jugar-btn:disabled {
+  opacity: 0.4; cursor: not-allowed;
+  border-color: rgba(0,229,255,0.3);
+  box-shadow: none;
+}
+
+/* ════════════════════════════════════════
+   BOTÓN "HAZ CLICK PARA JUGAR"
+   En el panel de detalle de partícula,
+   se muestra cuando hay juego asociado.
+   ════════════════════════════════════════ */
+.prop-juego-btn {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 12px; cursor: pointer;
+  background: rgba(124,77,255,0.1);
+  border: 1px solid rgba(124,77,255,0.35);
+  border-radius: 10px; padding: 10px 14px;
+  transition: all 0.2s; width: fit-content;
+}
+.prop-juego-btn:hover {
+  background: rgba(124,77,255,0.2);
+  border-color: var(--boson);
+  box-shadow: 0 0 14px rgba(124,77,255,0.3);
+}
+.prop-juego-btn canvas { image-rendering: pixelated; }
+.prop-juego-texto {
+  display: flex; flex-direction: column; gap: 2px;
+}
+.prop-juego-label {
+  font-family: 'Press Start 2P', monospace;
+  /* Amarillo: invita a pulsar la tarjeta del minijuego */
+  font-size: 12px; color: var(--gold); letter-spacing: 1px;
+}
+.prop-juego-nombre {
+  font-size: 13px; color: var(--text2);
+}
