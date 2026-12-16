@@ -4,7 +4,7 @@ Sitio educativo en español que une dos proyectos en una sola ruta de aprendizaj
 
 | Página | Qué contiene | Origen |
 |---|---|---|
-| `index.html` | Portal: presenta las dos partes y la ruta de 8 pasos | Nuevo (versión combinada) |
+| `index.html` | Inicio: **resumen único de fundamentos** (escalas de la materia, cuántica, Modelo Estándar, leptones, Z y W, Higgs) y al final la elección entre juegos o análisis | Nuevo; une la introducción de Higgs Adventure y los Fundamentos del análisis |
 | `aventura.html` | **Parte 1 · Aventura del Modelo Estándar**: introducción interactiva, Modelo Estándar, minijuegos y módulo del Higgs | [Higgs Adventure](https://github.com/eslifelipe52/Higgs-Adventure) (antes `index.html`) |
 | `analisis.html` | **Parte 2 · El Higgs en CMS Open Data**: LHC y CMS, masa invariante, Monte Carlo y reto de cortes con datos reales | [Pagina-higgs-cms-tutorial](https://github.com/valeriachga/Pagina-higgs-cms-tutorial) (antes `index.html`) |
 
@@ -17,9 +17,12 @@ Sitio educativo en español que une dos proyectos en una sola ruta de aprendizaj
   tarjeta al final de «Historia y Descubrimiento» del módulo Higgs que lleva al reto con datos de CMS.
   Los añadidos están en `css/puente.css`, `js/higgs-screen.js` y `js/intro.js` (marcados con «Sitio combinado»).
   La lógica de juego, progreso y desbloqueos no se tocó.
+- **Sin contenido repetido:** la teoría básica vive solo en el resumen de `index.html`. Se quitó la sección «Fundamentos»
+  de `analisis.html` (su contenido pasó al resumen) y al entrar a los juegos desde el inicio se marca como vista la
+  introducción de la Aventura (clave `higgs_intro_completada` de `js/intro.js`), que sigue disponible desde su menú.
 - **Análisis (`analisis.html`):** CSS pasado al tema oscuro (gráficas e ilustraciones van en láminas claras para que se lean
-  igual que antes), «Fundamentos» presentado como repaso rápido con enlaces a la Aventura, fila opcional en la hoja de ruta,
-  recuadro en el menú lateral y crédito a Higgs Adventure. El análisis y los cortes no cambiaron.
+  igual que antes), aviso que remite al resumen, menú lateral y hoja de ruta ajustados y crédito a Higgs Adventure.
+  El análisis y los cortes no cambiaron.
 
 ## Estructura
 

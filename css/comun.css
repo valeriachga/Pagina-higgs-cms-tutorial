@@ -58,6 +58,11 @@
   .barra-logo { font-size: 14px; letter-spacing: 2px; }
   .barra-links a { padding: 7px 10px; font-size: 11px; }
 }
+@media (max-width: 480px) {
+  .barra { gap: 10px; }
+  .barra-logo { flex: none; letter-spacing: 1px; }
+  .barra-logo span { display: none; }   /* en celular el logo se reduce a «HIGGS» */
+}
 
 /* ── Botones ── */
 .boton {

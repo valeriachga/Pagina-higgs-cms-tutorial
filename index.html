@@ -4,194 +4,411 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Higgs Adventure: de las partículas a los datos de CMS</title>
-<meta name="claude:search" content="Portal educativo en español sobre física de partículas que une dos recorridos: una aventura con minijuegos para aprender el Modelo Estándar y un tutorial para analizar datos abiertos reales del experimento CMS y encontrar el bosón de Higgs. Tiene una ruta de aprendizaje paso a paso con tema oscuro espacial, un átomo animado y una gráfica de masa invariante.">
+<meta name="claude:search" content="Página de inicio en español con un resumen de los fundamentos de la física de partículas: escalas de la materia, revolución cuántica, Modelo Estándar, leptones, bosones Z y W y bosón de Higgs. Al final ofrece seguir aprendiendo con minijuegos o analizando datos reales del experimento CMS. Tema oscuro espacial con átomo animado.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
-  index.html — Portal que une los dos proyectos:
-    · aventura.html  → Higgs Adventure (introducción, Modelo Estándar, minijuegos, módulo del Higgs)
-    · analisis.html  → El Higgs en CMS Open Data (LHC, análisis, Monte Carlo, reto de cortes con datos reales)
-  Los colores y las tipografías son los de css/base.css (Higgs Adventure) y los comparten las tres páginas
-  a través de css/comun.css.
+  index.html — Página de inicio del sitio combinado.
+    1. Resumen de los fundamentos (une la introducción de Higgs Adventure y los Fundamentos del análisis,
+       para que no se repitan en las otras dos páginas).
+    2. Al final, dos caminos para seguir:
+         · aventura.html  → juegos: Modelo Estándar interactivo, minijuegos y módulo del Higgs
+         · analisis.html  → análisis de datos reales de CMS (LHC, masa invariante, Monte Carlo, reto de cortes)
+  Colores y tipografías compartidos en css/comun.css.
 -->
 <link rel="stylesheet" href="css/comun.css">
 <style>
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 'Exo 2', system-ui, sans-serif; overflow-x: clip; }
   * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 120px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 'Exo 2', system-ui, sans-serif; overflow-x: clip; }
   a { color: var(--accent); }
-  .ancho { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  strong { color: #fff; font-weight: 600; }
+  .ancho { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .bloque { padding: 56px 0; border-top: 1px solid rgba(0,229,255,.1); }
+  .bloque:nth-of-type(even) { background: var(--bg2); }
+  .bloque h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; margin: 0 0 6px; color: var(--accent); }
+  .bloque .num { font-family: 'Orbitron', sans-serif; font-size: 14px; color: var(--gold); }
+  .bloque h3 { font-size: 19px; margin: 22px 0 6px; color: var(--gold); font-weight: 600; }
+  .bloque p, .bloque li { max-width: 46em; }
+  .dos-col { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px; align-items: start; }
+  .nota { padding: 14px 18px; border-radius: 10px; margin: 18px 0; background: rgba(0,229,255,.06); border: 1px solid rgba(0,229,255,.25); color: #cdeeff; }
+  .nota.dorada { background: rgba(255,215,64,.07); border-color: rgba(255,215,64,.35); color: #ffeeb8; }
+  .lamina { background: #fafaf8; border-radius: 12px; padding: 6px; max-width: 100%; display: block; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  figure { margin: 18px 0; }
+  figcaption { color: var(--text2); font-size: 15px; margin-top: 6px; }
+  details { border: 1px solid var(--borde-c); border-radius: 10px; margin: 16px 0; background: rgba(255,255,255,.03); }
+  details summary { cursor: pointer; padding: 12px 16px; font-weight: 500; }
+  details > div { padding: 0 18px 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(0,229,255,.15); vertical-align: top; }
+  thead th { color: var(--accent); font-weight: 600; }
+  #leptones td:nth-child(2), #leptones td:nth-child(3) { white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 820px) { .dos-col { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+  html { scroll-behavior: smooth; }
 </style>
 </head>
 <body>
 
-<!-- ── Barra superior compartida (igual en las tres páginas) ── -->
 <nav class="barra">
   <a class="barra-logo" href="index.html">HIGGS <span>ADVENTURE</span></a>
   <div class="barra-links">
     <a class="activo" href="index.html">Inicio</a>
-    <a href="aventura.html">Aventura</a>
-    <a href="analisis.html">Análisis CMS</a>
+    <a href="aventura.html" data-juegos>Juegos</a>
+    <a class="cms" href="analisis.html">Análisis CMS</a>
   </div>
 </nav>
 
 <!-- ══════════ PORTADA ══════════ -->
 <style>
-  .hero { position: relative; overflow: hidden; padding: 56px 0 64px;
+  .hero { position: relative; overflow: hidden; padding: 48px 0 56px;
           background: radial-gradient(ellipse at 72% 45%, rgba(0,90,150,.32), transparent 62%), var(--bg); }
-  .hero .ancho { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 32px; align-items: center; position: relative; z-index: 1; }
+  .hero .ancho { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: 28px; align-items: center; position: relative; z-index: 1; }
   .hero h1 { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 0 0 18px;
              background: linear-gradient(90deg, #4fc3f7, #7c4dff 70%, #b47fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero p.lead { font-size: 19px; color: var(--text2); max-width: 34em; margin: 0 0 28px; }
+  .hero p.lead { font-size: 19px; color: var(--text2); max-width: 34em; margin: 0 0 24px; }
   .hero p.lead em { color: var(--accent); font-style: normal; }
-  .hero p.lead strong { color: var(--gold); font-weight: 600; }
-  .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
-  #sphere-canvas { width: min(100%, 420px); aspect-ratio: 1; height: auto; display: block; margin: 0 auto;
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .saltar { font-size: 15px; color: var(--text2); margin-top: 16px; }
+  #sphere-canvas { width: min(100%, 400px); aspect-ratio: 1; height: auto; display: block; margin: 0 auto;
                    filter: drop-shadow(0 0 24px rgba(80,140,255,.3)); cursor: pointer; }
   .estrellas { position: absolute; inset: 0; pointer-events: none; }
   .estrellas i { position: absolute; background: #fff; border-radius: 50%; animation: brillo linear infinite; }
   @keyframes brillo { 0%,100% { opacity: .15 } 50% { opacity: .9 } }
-  @media (max-width: 820px) { .hero .ancho { grid-template-columns: 1fr; } #sphere-canvas { width: 240px; } .hero { padding-top: 32px; } }
+  @media (max-width: 820px) { .hero .ancho { grid-template-columns: 1fr; } #sphere-canvas { width: 220px; grid-row: 1; } .hero { padding-top: 24px; } }
 </style>
 <header class="hero">
   <div class="estrellas" id="estrellas"></div>
   <div class="ancho">
     <div>
       <h1>Del átomo al bosón de Higgs</h1>
-      <p class="lead">Aprende qué son los <em>quarks, leptones y bosones</em> jugando, y después haz lo mismo que los
-        científicos del CERN: busca el <strong>bosón de Higgs</strong> en colisiones reales registradas por el detector CMS.</p>
+      <p class="lead">Primero, un resumen de lo esencial: de qué está hecha la materia, qué es el <em>Modelo Estándar</em> y por
+        qué el <em>bosón de Higgs</em> es tan importante. Después eliges cómo seguir: aprender jugando o analizar
+        colisiones reales del detector CMS del CERN.</p>
       <div class="acciones">
-        <a class="boton" href="#ruta">Ver la ruta completa</a>
-        <a class="boton secundario" href="aventura.html#introduccion">Empezar desde cero</a>
+        <a class="boton" href="#escalas">Empezar el resumen</a>
+        <a class="boton secundario" href="#seguir">Elegir cómo seguir</a>
       </div>
+      <p class="saltar">Lectura de unos 10 minutos. Si ya conoces el tema, ve directo a
+        <a href="aventura.html" data-juegos>los juegos</a> o al <a href="analisis.html" style="color:var(--gold)">análisis de datos</a>.</p>
     </div>
     <canvas id="sphere-canvas" width="380" height="380" title="Haz clic en el átomo"></canvas>
   </div>
 </header>
 
-<!-- ══════════ LAS DOS PARTES ══════════ -->
+<!-- ══════════ ÍNDICE DEL RESUMEN ══════════ -->
 <style>
-  .partes { padding: 56px 0; background: var(--bg2); border-top: 1px solid rgba(0,229,255,.12); border-bottom: 1px solid rgba(0,229,255,.12); }
-  .partes h2, .ruta h2, .quien h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; color: var(--text); }
-  .partes .sub, .ruta .sub { color: var(--text2); margin: 0 0 28px; max-width: 46em; }
-  .dos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
-  .parte { display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); border: 1px solid var(--borde-c); border-radius: 14px; overflow: hidden; }
-  .parte .pic { height: 230px; display: grid; place-items: center; background: #000; overflow: hidden; }
-  .parte .pic img { height: 230px; width: auto; max-width: 100%; object-fit: contain; }
-  .parte .pic svg { width: 100%; height: 100%; }
-  .parte .txt { padding: 22px 24px 8px; }
-  .parte .etq { font-family: 'Orbitron', sans-serif; font-size: 13px; color: var(--accent); }
-  .parte.cms .etq { color: var(--gold); }
-  .parte h3 { font-family: 'Orbitron', sans-serif; font-size: 21px; margin: 4px 0 10px; }
-  .parte ul { margin: 0; padding-left: 1.1em; color: var(--text2); }
-  .parte li { margin: 4px 0; }
-  .parte li b { color: var(--text); font-weight: 600; }
-  .parte .pie { padding: 16px 24px 24px; }
-  @media (max-width: 820px) { .dos { grid-template-columns: 1fr; } }
+  .indice { position: sticky; top: var(--alto-barra); z-index: 40; background: rgba(10,22,40,.96); backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--borde-c); }
+  .indice .ancho { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-top: 8px; padding-bottom: 8px; }
+  .indice a { flex: none; font-size: 15px; padding: 6px 12px; border-radius: 20px; text-decoration: none; color: var(--text2); border: 1px solid transparent; }
+  .indice a:hover, .indice a.aqui { color: var(--accent); border-color: rgba(0,229,255,.35); }
+  .indice a.fin { color: var(--gold); }
+  @media (max-width: 900px) { .indice { position: static; } }
 </style>
-<section class="partes">
+<nav class="indice" aria-label="Secciones del resumen">
   <div class="ancho">
-    <h2>Dos partes que se complementan</h2>
-    <p class="sub">La primera explica <em>qué</em> son las partículas y cómo se comportan; la segunda enseña <em>cómo</em> se
-      descubren en un experimento real. Puedes recorrerlas en orden o entrar directo a la que te interese.</p>
-    <div class="dos">
-      <article class="parte">
-        <div class="pic"><img src="assets/modeloestandar.png" alt="Rueda del Modelo Estándar con quarks, leptones, bosones y el Higgs al centro"></div>
-        <div class="txt">
-          <div class="etq">Parte 1 · Aprende jugando</div>
-          <h3>Aventura del Modelo Estándar</h3>
+    <a href="#escalas">1 · De la manzana a los quarks</a>
+    <a href="#cuantica">2 · La revolución cuántica</a>
+    <a href="#modelo">3 · El Modelo Estándar</a>
+    <a href="#leptones">4 · Leptones</a>
+    <a href="#zw">5 · Bosones Z y W</a>
+    <a href="#higgs">6 · El bosón de Higgs</a>
+    <a class="fin" href="#seguir">¿Cómo seguir?</a>
+  </div>
+</nav>
+
+<!-- ══════════ 1. ESCALAS ══════════ -->
+<style>
+  .tira { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin: 26px 0 8px; }
+  .tira figure { margin: 0; text-align: center; }
+  .tira .img { aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; background: #000;
+               border: 1px solid rgba(0,229,255,.15); overflow: hidden; }
+  .tira img { width: 88%; height: 88%; object-fit: contain; mix-blend-mode: screen; }
+  .tira b { display: block; margin-top: 8px; font-size: 16px; }
+  .tira span { color: var(--text2); font-size: 14px; }
+  @media (max-width: 640px) { .tira { grid-template-columns: repeat(5, 130px); overflow-x: auto; padding-bottom: 6px; } }
+</style>
+<section class="bloque" id="escalas">
+  <div class="ancho">
+    <div class="num">1 de 6</div>
+    <h2>De la manzana a los quarks</h2>
+    <div class="tira">
+      <figure><div class="img"><img src="assets/manzana.png" alt="Manzana"></div><b>Materia</b><span>~10 cm</span></figure>
+      <figure><div class="img"><img src="assets/celula.png" alt="Célula vegetal"></div><b>Célula</b><span>~10⁻⁵ m</span></figure>
+      <figure><div class="img"><img src="assets/molecula.png" alt="Molécula"></div><b>Molécula</b><span>~10⁻⁹ m</span></figure>
+      <figure><div class="img"><img src="assets/atomo.png" alt="Átomo con núcleo y electrones"></div><b>Átomo</b><span>~10⁻¹⁰ m</span></figure>
+      <figure><div class="img"><img src="assets/quarks.png" alt="Protón con tres quarks"></div><b>Protón y quarks</b><span>~10⁻¹⁵ m</span></figure>
+    </div>
+    <div class="dos-col">
+      <div>
+        <p>Todo lo que ves, una manzana, tu cuerpo o el aire, está hecho de materia. Si la amplías encuentras
+          <strong>células</strong>, que están hechas de <strong>moléculas</strong>, que a su vez son grupos de <strong>átomos</strong>.
+          Demócrito (~400 a.C.) imaginó el átomo como la pieza mínima, pero en 1897 J.J. Thomson descubrió el
+          <strong>electrón</strong> y en 1911 Rutherford encontró el <strong>núcleo</strong>: el átomo sí se puede dividir.</p>
+        <p>El núcleo tiene protones y neutrones, y tampoco son lo más pequeño. Están hechos de <strong>quarks</strong> unidos por
+          <strong>gluones</strong> (propuestos en 1964, observados en el SLAC en 1968–69). Un protón es una partícula
+          <em>compuesta</em>: dos quarks <em>up</em> y uno <em>down</em>. El electrón, en cambio, es <strong>elemental</strong>:
+          hasta donde sabemos, no se puede dividir.</p>
+      </div>
+      <div>
+        <div class="nota"><strong>Los aceleradores son microscopios.</strong> Para ver estructuras más pequeñas se necesita más
+          energía. Al chocar partículas con energías enormes se puede explorar lo muy pequeño y <em>producir</em> partículas nuevas
+          que existen solo un instante antes de desintegrarse.</div>
+        <p style="color:var(--text2);font-size:15.5px"><strong>GeV</strong> (gigaelectronvoltio) es la unidad de energía y de masa
+          en física de partículas. Un protón pesa casi 1 GeV y 1 TeV = 1,000 GeV.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 2. CUÁNTICA ══════════ -->
+<style>
+  .linea { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 0; }
+  .linea li { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 18px; padding: 14px 0; border-bottom: 1px solid rgba(0,229,255,.12); max-width: none; }
+  .linea .anio { font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--gold); font-size: 17px; }
+  @media (max-width: 560px) { .linea li { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+<section class="bloque" id="cuantica">
+  <div class="ancho">
+    <div class="num">2 de 6</div>
+    <h2>La revolución cuántica</h2>
+    <p>A escala atómica las reglas cambian: la energía no varía de forma continua, sino en "paquetes".</p>
+    <ul class="linea">
+      <li><span class="anio">1900–05</span><span><strong>Planck y Einstein:</strong> la luz viene en paquetes de energía, los
+        <strong>fotones</strong> (efecto fotoeléctrico).</span></li>
+      <li><span class="anio">1913</span><span><strong>Bohr:</strong> los electrones solo pueden tener ciertas energías fijas, es
+        decir, <strong>cuantizadas</strong>. Eso explica los colores que emite el hidrógeno.</span></li>
+      <li><span class="anio">1920s</span><span><strong>Heisenberg, Schrödinger y Dirac</strong> formulan la mecánica cuántica:
+        principio de incertidumbre, dualidad onda-partícula y superposición.</span></li>
+      <li><span class="anio">1928–32</span><span><strong>Antimateria:</strong> Dirac la predice y Anderson descubre el positrón.
+        Cada partícula tiene una <strong>antipartícula</strong> con la carga contraria (el positrón +1 para el electrón, el
+        antimuón +1 para el muón). En un detector se distinguen por hacia dónde se curvan en el campo magnético.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ 3. MODELO ESTÁNDAR ══════════ -->
+<style>
+  .me { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 32px; align-items: center; margin-top: 20px; }
+  .me img { width: 100%; max-width: 420px; display: block; margin: 0 auto; mix-blend-mode: screen; }
+  .grupo { border-left: 3px solid var(--quark); padding: 4px 0 4px 16px; margin-bottom: 18px; }
+  .grupo.bos { border-color: var(--accent2); }
+  .grupo h3 { margin-top: 0; }
+  .grupo ul { margin: 4px 0 0; padding-left: 1.1em; }
+  .props { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 20px; }
+  .props div { padding: 14px; border-radius: 10px; background: rgba(255,255,255,.035); border: 1px solid var(--borde-c); font-size: 15.5px; }
+  .props b { display: block; color: var(--accent); margin-bottom: 2px; }
+  @media (max-width: 820px) { .me { grid-template-columns: 1fr; } .props { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+</style>
+<section class="bloque" id="modelo">
+  <div class="ancho">
+    <div class="num">3 de 6</div>
+    <h2>El Modelo Estándar</h2>
+    <p>Es la teoría que ordena todas las partículas elementales conocidas. Se formuló en los años 70 y ha resistido décadas de
+      pruebas con una precisión extraordinaria.</p>
+    <div class="me">
+      <img src="assets/modeloestandar.png" alt="Rueda del Modelo Estándar: quarks, leptones, bosones y el Higgs al centro">
+      <div>
+        <div class="grupo">
+          <h3>Fermiones: la materia</h3>
           <ul>
-            <li><b>Introducción interactiva:</b> de una manzana a las células, los átomos y los quarks.</li>
-            <li><b>Modelo Estándar interactivo:</b> una ficha para cada partícula con su carga, espín y masa.</li>
-            <li><b>Minijuegos:</b> carga de color, carga eléctrica, espín, masa, decaimiento, rayos cósmicos y diagramas de Feynman.</li>
-            <li><b>Módulo del Higgs:</b> se desbloquea al superar las etapas; historia del descubrimiento y propiedades.</li>
+            <li><strong>6 quarks:</strong> up y down · charm y strange · top y bottom. Siempre están confinados dentro de otras
+              partículas, como el protón.</li>
+            <li><strong>6 leptones:</strong> electrón, muón, tau y sus tres neutrinos. No sienten la fuerza fuerte, así que pueden
+              existir libres.</li>
+            <li>Vienen en <strong>3 generaciones</strong>. Solo la primera (u, d, e) es estable y forma la materia ordinaria; las
+              otras son copias más pesadas que se desintegran rápido.</li>
           </ul>
         </div>
-        <div class="pie"><a class="boton" href="aventura.html">Entrar a la aventura</a></div>
+        <div class="grupo bos">
+          <h3>Bosones: las fuerzas</h3>
+          <ul>
+            <li><strong>Fotón (γ):</strong> electromagnetismo; sin masa.</li>
+            <li><strong>8 gluones (g):</strong> fuerza fuerte entre quarks.</li>
+            <li><strong>W⁺, W⁻ y Z⁰:</strong> fuerza débil (desintegraciones radiactivas, fusión en el Sol).</li>
+            <li><strong>Bosón de Higgs (H):</strong> ligado a cómo las demás partículas obtienen su masa.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <h3>Cuatro propiedades que distinguen a cada partícula</h3>
+    <div class="props">
+      <div><b>Carga eléctrica</b>Quarks: +2/3 o −1/3. Leptones cargados: −1. Neutrinos y bosones neutros: 0.</div>
+      <div><b>Carga de color</b>La "carga" de la fuerza fuerte: rojo, verde o azul. Solo la tienen quarks y gluones.</div>
+      <div><b>Espín</b>Fermiones con espín 1/2; bosones de fuerza con espín 1; el Higgs con espín 0.</div>
+      <div><b>Masa</b>Desde casi cero (neutrinos) hasta 173 GeV (quark top). Viene de la interacción con el campo de Higgs.</div>
+    </div>
+    <details><summary>Lo que el Modelo Estándar todavía no explica</summary><div><ul>
+      <li><strong>La gravedad:</strong> no está incluida; su partícula hipotética, el gravitón, no se ha detectado.</li>
+      <li><strong>La materia y la energía oscuras:</strong> la materia ordinaria es solo ≈ 5 % del universo; ≈ 27 % sería materia
+        oscura y ≈ 68 % energía oscura.</li>
+      <li><strong>Las masas de los neutrinos</strong> y por qué hay más materia que antimateria.</li>
+    </ul></div></details>
+  </div>
+</section>
+
+<!-- ══════════ 4. LEPTONES ══════════ -->
+<section class="bloque" id="leptones">
+  <div class="ancho">
+    <div class="num">4 de 6</div>
+    <h2>Leptones: lo que mide el detector</h2>
+    <p>En la búsqueda del Higgs que harás en el análisis, lo que se mide son electrones y muones. Así se comporta cada leptón:</p>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>Carga</th><th>Masa</th><th>¿Qué pasa con ella en el detector?</th></tr></thead>
+      <tbody>
+        <tr><th>Electrón (e)</th><td>−1</td><td>0.511 MeV</td><td>Es estable: se detecta fácilmente en el rastreador y el calorímetro.</td></tr>
+        <tr><th>Muón (μ)</th><td>−1</td><td>105.7 MeV</td><td>Dura unos 2.2 microsegundos, pero a velocidades cercanas a la de la luz le alcanza para atravesar todo el detector.</td></tr>
+        <tr><th>Tau (τ)</th><td>−1</td><td>1.777 GeV</td><td>Se desintegra casi al instante (≈ 3×10⁻¹³ s): no la vemos directamente.</td></tr>
+        <tr><th>Neutrinos (ν)</th><td>0</td><td>casi cero</td><td>Casi no interactúan con la materia: escapan sin dejar señal.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="nota">La carga eléctrica se conserva. Un Higgs es neutro, así que si se desintegra en 4 leptones, sus cargas deben
+      sumar cero: dos positivos y dos negativos.</div>
+  </div>
+</section>
+
+<!-- ══════════ 5. Z Y W ══════════ -->
+<section class="bloque" id="zw">
+  <div class="ancho">
+    <div class="num">5 de 6</div>
+    <h2>Los bosones Z y W</h2>
+    <div class="dos-col">
+      <div>
+        <p>Los bosones <strong>W</strong> (carga ±1, unos 80 GeV) y <strong>Z</strong> (neutro, unos <strong>91 GeV</strong>)
+          transmiten la fuerza débil. Se descubrieron en el CERN en 1983 y confirmaron la teoría que une la fuerza débil con el
+          electromagnetismo, en la que el mecanismo de Higgs es esencial.</p>
+        <p>Viven un instante y se desintegran enseguida. Un Z se convierte en un par de leptones de carga opuesta unas 3 de cada
+          100 veces en electrón y positrón, y otras 3 de cada 100 en muón y antimuón. Esos pares son importantes porque
+          <strong>el Higgs puede desintegrarse en dos bosones Z</strong>.</p>
+      </div>
+      <div class="nota dorada"><strong>¿Qué es una partícula virtual?</strong> Una que existe solo un instante y no tiene
+        exactamente su masa "normal". Como el Higgs (125 GeV) pesa menos que dos Z juntos (≈ 182 GeV), una de las dos Z tiene que
+        ser virtual, con una masa menor. Se escribe Z*.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 6. HIGGS ══════════ -->
+<section class="bloque" id="higgs">
+  <div class="ancho">
+    <div class="num">6 de 6</div>
+    <h2>El bosón de Higgs</h2>
+    <div class="dos-col">
+      <div>
+        <p>Según el Modelo Estándar, las partículas elementales adquieren masa al interactuar con el <strong>campo de
+          Higgs</strong>, que llena todo el espacio. Cuanto más interactúa una partícula con él, más masa tiene; el fotón y los
+          gluones no interactúan y por eso no tienen masa. El bosón de Higgs es una pequeña vibración de ese campo, como una ola
+          lo es del mar.</p>
+        <ul class="linea">
+          <li><span class="anio">1964</span><span>Higgs, Englert y Brout, entre otros, proponen el mecanismo.</span></li>
+          <li><span class="anio">2012</span><span>El 4 de julio, ATLAS y CMS anuncian una nueva partícula de unos
+            <strong>125 GeV</strong>, con una significancia mayor a 5σ.</span></li>
+          <li><span class="anio">2013</span><span>Peter Higgs y François Englert reciben el Premio Nobel de Física.</span></li>
+        </ul>
+      </div>
+      <figure><img class="lamina" src="imagenes/campo_higgs.png" alt="Esquema del campo de Higgs llenando el espacio">
+        <figcaption>Esquema: el campo de Higgs tiene un valor distinto de cero en todo el espacio.</figcaption></figure>
+    </div>
+    <h3>¿Qué lo hace especial?</h3>
+    <ul>
+      <li>Es la única partícula elemental conocida con <strong>espín 0</strong>.</li>
+      <li>Da masa a los bosones W y Z y a los quarks y leptones cargados.</li>
+      <li><strong>No</strong> explica toda la masa de la materia: casi toda la masa de un protón viene de la energía de la fuerza
+        fuerte entre sus quarks.</li>
+    </ul>
+    <div class="dos-col">
+      <figure><img class="lamina" src="imagenes/higgs_desintegraciones.png" alt="Gráfica de los modos de desintegración del Higgs">
+        <figcaption>Cómo se desintegra un Higgs de 125 GeV (porcentajes aproximados).</figcaption></figure>
+      <div>
+        <h3>¿Cómo se encuentra?</h3>
+        <p>El Higgs vive ≈ 10⁻²² s, así que nunca se ve directamente: se identifica por las partículas en las que se desintegra.
+          El modo más frecuente (b b̄) queda sepultado en el ruido de fondo. El canal <strong>H → ZZ* → 4 leptones</strong> es muy
+          raro, pero muy limpio, porque los electrones y muones se miden con mucha precisión.</p>
+        <p>Si se suma la energía y el momento de los 4 leptones se obtiene su <strong>masa invariante</strong>: cuando vienen de un
+          Higgs, sale cerca de 125 GeV. Con muchos eventos aparece un pequeño pico en esa masa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ¿CÓMO SEGUIR? ══════════ -->
+<style>
+  .seguir { padding: 64px 0 56px; border-top: 1px solid rgba(255,215,64,.25);
+            background: radial-gradient(ellipse at 50% 0%, rgba(124,77,255,.16), transparent 60%), var(--bg); }
+  .seguir h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(24px, 3.4vw, 34px); margin: 0 0 8px; text-align: center; }
+  .seguir .sub { color: var(--text2); text-align: center; max-width: 40em; margin: 0 auto 30px; }
+  .opciones { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
+  .opcion { display: grid; grid-template-rows: auto 1fr auto; background: var(--bg2); border: 1px solid var(--borde-c);
+            border-radius: 16px; overflow: hidden; transition: transform .2s, border-color .2s; }
+  .opcion:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .opcion.cms:hover { border-color: var(--gold); }
+  .opcion .pic { height: 210px; display: grid; place-items: center; background: #000; overflow: hidden; }
+  .opcion .pic img { height: 210px; width: auto; max-width: 100%; object-fit: contain; }
+  .opcion .pic svg { width: 100%; height: 100%; }
+  .opcion .txt { padding: 22px 24px 6px; }
+  .opcion h3 { font-family: 'Orbitron', sans-serif; font-size: 21px; margin: 0 0 4px; color: var(--accent); }
+  .opcion.cms h3 { color: var(--gold); }
+  .opcion .que { margin: 0 0 10px; color: var(--text); }
+  .opcion ul { margin: 0; padding-left: 1.1em; color: var(--text2); font-size: 16px; }
+  .opcion li { margin: 4px 0; }
+  .opcion .pie { padding: 16px 24px 24px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+  .opcion .pie a.sec { font-size: 15px; color: var(--text2); }
+  .ambos { text-align: center; color: var(--text2); margin: 26px auto 0; max-width: 44em; font-size: 16px; }
+  @media (max-width: 820px) { .opciones { grid-template-columns: 1fr; } }
+</style>
+<section class="seguir" id="seguir">
+  <div class="ancho">
+    <h2>¿Cómo quieres seguir aprendiendo?</h2>
+    <p class="sub">Ya tienes lo básico. Elige un camino; puedes volver aquí y tomar el otro cuando quieras.</p>
+    <div class="opciones">
+      <article class="opcion">
+        <div class="pic"><img src="assets/arcade.png" alt="Máquina de arcade"></div>
+        <div class="txt">
+          <h3>Aprender jugando</h3>
+          <p class="que">Practica las propiedades de cada partícula con minijuegos y desbloquea etapas.</p>
+          <ul>
+            <li>Modelo Estándar interactivo, con una ficha para cada partícula.</li>
+            <li>Minijuegos de carga eléctrica, carga de color, espín y masa.</li>
+            <li>Después: decaimientos, rayos cósmicos y diagramas de Feynman.</li>
+            <li>Al final se abre el módulo del bosón de Higgs.</li>
+          </ul>
+        </div>
+        <div class="pie">
+          <a class="boton" href="aventura.html#modelo-estandar" data-juegos>Ir a los juegos</a>
+          <a class="sec" href="aventura.html#introduccion">o ver la introducción animada</a>
+        </div>
       </article>
-      <article class="parte cms">
+      <article class="opcion cms">
         <div class="pic" id="mini-grafica" aria-label="Histograma de masa invariante de 4 leptones con el pico del Higgs en 125 GeV"></div>
         <div class="txt">
-          <div class="etq">Parte 2 · Analiza datos reales</div>
-          <h3>El Higgs en CMS Open Data</h3>
+          <h3>Analizar datos reales</h3>
+          <p class="que">Haz lo mismo que los científicos de CMS con colisiones reales de 2012.</p>
           <ul>
-            <li><b>El LHC y el detector CMS:</b> cómo chocan los protones y cómo se detectan electrones y muones.</li>
-            <li><b>Cómo se analiza un dato:</b> masa invariante, el canal H → ZZ → 4 leptones y estadística básica.</li>
-            <li><b>Simulaciones Monte Carlo:</b> señal, fondo y pesos para comparar con los datos.</li>
-            <li><b>El reto:</b> aplica cortes a colisiones reales de 2012 hasta ver aparecer el pico de 125 GeV.</li>
+            <li>El LHC y cómo el detector CMS ve electrones y muones.</li>
+            <li>Masa invariante, estadística y qué es un corte.</li>
+            <li>Simulaciones Monte Carlo: señal, fondo y pesos.</li>
+            <li>El reto: elige los cortes hasta ver aparecer el pico de 125 GeV.</li>
           </ul>
         </div>
-        <div class="pie"><a class="boton dorado" href="analisis.html">Ir al análisis</a></div>
+        <div class="pie"><a class="boton dorado" href="analisis.html">Ir al análisis de datos</a></div>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- ══════════ RUTA DE APRENDIZAJE ══════════ -->
-<style>
-  .ruta { padding: 60px 0; }
-  .pasos { list-style: none; margin: 0; padding: 0; position: relative; }
-  .pasos::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 2px;
-                   background: linear-gradient(var(--accent), var(--accent2) 50%, var(--gold)); opacity: .45; }
-  .paso { position: relative; display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: 16px; align-items: center;
-          padding: 14px 0; }
-  .paso .n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; z-index: 1;
-             font-family: 'Orbitron', sans-serif; font-weight: 700; background: var(--bg); border: 2px solid var(--accent); color: var(--accent); }
-  .paso.cms .n { border-color: var(--gold); color: var(--gold); }
-  .paso h3 { margin: 0; font-size: 18px; font-weight: 600; }
-  .paso p { margin: 2px 0 0; color: var(--text2); font-size: 15.5px; }
-  .paso .parte-de { font-size: 13px; color: var(--accent); }
-  .paso.cms .parte-de { color: var(--gold); }
-  .paso .ir { white-space: nowrap; }
-  .nota-ruta { margin-top: 22px; padding: 14px 18px; border-radius: 10px; background: rgba(124,77,255,.1);
-               border: 1px solid rgba(124,77,255,.3); color: var(--text2); font-size: 15.5px; }
-  @media (max-width: 640px) { .paso { grid-template-columns: 44px minmax(0,1fr); } .paso .ir { grid-column: 2; justify-self: start; } }
-</style>
-<section class="ruta" id="ruta">
-  <div class="ancho">
-    <h2>La ruta completa</h2>
-    <p class="sub">Ocho paradas, de lo cotidiano al descubrimiento. Los pasos 1 a 4 están en la Aventura y los pasos 5 a 8
-      en el Análisis CMS.</p>
-    <ol class="pasos" id="pasos"></ol>
-    <div class="nota-ruta">En la Aventura el contenido se desbloquea poco a poco: el Modelo Estándar se abre al terminar la
-      introducción y el módulo del Higgs al superar los minijuegos. El Análisis CMS está abierto desde el principio y
-      trae un <a href="analisis.html#fundamentos">repaso rápido de partículas</a> para quien llegue directo.</div>
-  </div>
-</section>
-
-<!-- ══════════ ¿POR DÓNDE EMPIEZO? ══════════ -->
-<style>
-  .quien { padding: 56px 0; background: var(--bg2); border-top: 1px solid rgba(0,229,255,.12); }
-  .tres { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; margin-top: 22px; }
-  .tres a { display: block; padding: 20px 22px; border-radius: 12px; background: var(--bg); border: 1px solid var(--borde-c);
-            text-decoration: none; color: var(--text); transition: border-color .2s, transform .2s; }
-  .tres a:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .tres b { display: block; font-size: 18px; margin-bottom: 6px; }
-  .tres span { color: var(--text2); font-size: 15.5px; }
-  @media (max-width: 820px) { .tres { grid-template-columns: 1fr; } }
-</style>
-<section class="quien">
-  <div class="ancho">
-    <h2>¿Por dónde empiezo?</h2>
-    <div class="tres">
-      <a href="aventura.html#introduccion"><b>Nunca he estudiado partículas</b>
-        <span>Empieza por la introducción interactiva de la Aventura (paso 1) y sigue la ruta en orden.</span></a>
-      <a href="analisis.html#lhc"><b>Ya conozco el Modelo Estándar</b>
-        <span>Salta al LHC y al detector CMS (paso 5) y llega al reto con datos reales.</span></a>
-      <a href="analisis.html#descargas"><b>Soy docente</b>
-        <span>Usa la Aventura en clase para los conceptos y el reto como práctica final. Los datos y el código se pueden descargar.</span></a>
-    </div>
+    <p class="ambos">Los dos caminos se complementan: los juegos refuerzan <em>qué</em> son las partículas y el análisis muestra
+      <em>cómo</em> se descubre una.</p>
   </div>
 </section>
 
 <footer class="pie-sitio">
   <div class="ancho">
-    <p><b>Aventura del Modelo Estándar:</b> proyecto Higgs Adventure
+    <p><b>Juegos (Aventura del Modelo Estándar):</b> proyecto Higgs Adventure
       (<a href="https://github.com/eslifelipe52/Higgs-Adventure" target="_blank" rel="noopener">github.com/eslifelipe52/Higgs-Adventure</a>).</p>
-    <p><b>El Higgs en CMS Open Data:</b> Valeria Rocha Garcia, producto de sus prácticas profesionales con la asesoría de
+    <p><b>Análisis (El Higgs en CMS Open Data):</b> Valeria Rocha Garcia, producto de sus prácticas profesionales con la asesoría de
       Isabel Pedraza (<a href="https://github.com/valeriachga/Pagina-higgs-cms-tutorial" target="_blank" rel="noopener">github.com/valeriachga/Pagina-higgs-cms-tutorial</a>).</p>
-    <p>Datos: colaboración CMS, <a href="https://opendata.cern.ch/record/12360" target="_blank" rel="noopener">CERN Open Data</a>, licencia CC0.</p>
+    <p>Datos: colaboración CMS, <a href="https://opendata.cern.ch/record/12360" target="_blank" rel="noopener">CERN Open Data</a>, licencia CC0.
+      Las ilustraciones de la carpeta <code>imagenes/</code> son esquemas generados con IA por Claude (Anthropic).</p>
   </div>
 </footer>
 
@@ -207,27 +424,23 @@
     cont.appendChild(s);
   }
 
-  /* Ruta de aprendizaje: [parte, título, descripción, enlace, texto del botón] */
-  const PASOS = [
-    ['av', 'Del mundo cotidiano a los quarks', 'Introducción interactiva: células, moléculas, átomos, la revolución cuántica y el interior del protón.', 'aventura.html#introduccion', 'Introducción'],
-    ['av', 'El Modelo Estándar', 'Las 17 partículas elementales: quarks, leptones, bosones de gauge y el Higgs, con una ficha para cada una.', 'aventura.html#modelo-estandar', 'Modelo Estándar'],
-    ['av', 'Propiedades con minijuegos', 'Carga eléctrica, carga de color, espín y masa; después decaimientos, rayos cósmicos y diagramas de Feynman.', 'aventura.html#modelo-estandar', 'Minijuegos'],
-    ['av', 'El bosón de Higgs', 'Historia del descubrimiento de 2012 y propiedades del Higgs. Se desbloquea en la Etapa 4 de la Aventura.', 'aventura.html#higgs', 'Módulo Higgs'],
-    ['cms', 'El LHC y el detector CMS', 'Cómo chocan los protones a 8 TeV y cómo CMS identifica electrones y muones.', 'analisis.html#lhc', 'LHC y CMS'],
-    ['cms', 'Cómo se analiza un dato', 'La masa invariante, por qué buscar el Higgs en 4 leptones, estadística y qué es un corte.', 'analisis.html#como-se-analiza', 'Análisis'],
-    ['cms', 'Simulaciones Monte Carlo', 'Señal y fondo simulados, y los pesos que permiten compararlos con los datos.', 'analisis.html#montecarlo', 'Monte Carlo'],
-    ['cms', 'Reto: encuentra el Higgs', 'Elige los cortes sobre colisiones reales de 2012 hasta que tu gráfica se parezca a la de CMS. Cierra con una autoevaluación.', 'analisis.html#analiza', 'Al reto'],
-  ];
-  document.getElementById('pasos').innerHTML = PASOS.map(([p, t, d, url, b], i) => `
-    <li class="paso ${p === 'cms' ? 'cms' : ''}">
-      <div class="n">${i + 1}</div>
-      <div><span class="parte-de">${p === 'cms' ? 'Análisis CMS' : 'Aventura'}</span><h3>${t}</h3><p>${d}</p></div>
-      <a class="boton chico ${p === 'cms' ? 'dorado' : ''} ir" href="${url}">${b}</a>
-    </li>`).join('');
+  /* Quien leyó este resumen ya vio lo que cubre la introducción de la Aventura, así que al entrar a los
+     juegos desde aquí se marca como hecha (misma clave que usa js/intro.js) y no se le obliga a repetirla.
+     La introducción animada sigue disponible en el menú de la Aventura. */
+  document.querySelectorAll('[data-juegos]').forEach(a => a.addEventListener('click', () => {
+    try { localStorage.setItem('higgs_intro_completada', '1'); } catch (e) { /* modo privado: no pasa nada */ }
+  }));
 
-  /* Mini gráfica ilustrativa de la Parte 2: fondo ZZ (azul), Higgs (rojo) y "datos" (puntos).
+  /* Resalta en el índice la sección que se está leyendo */
+  const enlaces = [...document.querySelectorAll('.indice a')];
+  const vigia = new IntersectionObserver(ent => ent.forEach(e => {
+    if (e.isIntersecting) enlaces.forEach(a => a.classList.toggle('aqui', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.bloque, .seguir').forEach(s => vigia.observe(s));
+
+  /* Mini gráfica ilustrativa del análisis: fondo ZZ (azul), Higgs (rojo) y "datos" (puntos).
      Es solo un dibujo esquemático; la gráfica real se calcula en analisis.html. */
-  const W = 520, A = 230, x0 = 34, x1 = W - 14, y0 = A - 30, y1 = 18, nb = 36;
+  const W = 520, A = 210, x0 = 34, x1 = W - 14, y0 = A - 28, y1 = 18, nb = 36;
   const X = m => x0 + (m - 70) / 110 * (x1 - x0);
   const fondo = m => 1.4 + 6 * Math.exp(-((m - 91) ** 2) / 14) + 4.5 / (1 + Math.exp(-(m - 178) / 5));
   const senal = m => 8.5 * Math.exp(-((m - 125) ** 2) / 7);
@@ -242,7 +455,7 @@
   }
   document.getElementById('mini-grafica').innerHTML =
     `<svg viewBox="0 0 ${W} ${A}" preserveAspectRatio="xMidYMid meet" font-family="Exo 2, sans-serif" font-size="12">
-      <rect width="${W}" height="${A}" fill="#050a14"/>
+      <rect width="${W}" height="${A}" fill="#000"/>
       <path d="${azul} L${X(180)},${y0} Z" fill="rgba(79,195,247,.45)" stroke="#4fc3f7"/>
       <path d="${rojo}" fill="none" stroke="#ff5a4e" stroke-width="2"/>
       ${puntos}

@@ -194,7 +194,7 @@
   <a class="barra-logo" href="index.html">HIGGS <span>ADVENTURE</span></a>
   <div class="barra-links">
     <a href="index.html">Inicio</a>
-    <a href="aventura.html">Aventura</a>
+    <a href="aventura.html">Juegos</a>
     <a class="cms activo" href="analisis.html">Análisis CMS</a>
   </div>
 </nav>
@@ -204,7 +204,6 @@
   <h2>El Higgs en CMS Open Data</h2>
   <nav id="menu">
     <a href="#introduccion">Introducción</a>
-    <a href="#fundamentos">Fundamentos de la física de partículas</a>
     <a href="#lhc">El LHC y el detector CMS</a>
     <a href="#como-se-analiza">Cómo se analiza un dato</a>
     <a href="#montecarlo">Simulaciones Monte Carlo</a>
@@ -213,7 +212,8 @@
     <a href="#descargas">Descarga de datos y créditos</a>
   </nav>
   <div class="lado-aventura"><b>¿Te faltan bases?</b>
-    En la <a href="aventura.html">Aventura del Modelo Estándar</a> aprendes cada partícula y sus propiedades con minijuegos.</div>
+    Las partículas, el Modelo Estándar, los bosones Z y W y el Higgs están en el <a href="index.html#escalas">resumen de la página de inicio</a>.
+    Para practicarlos, ve a los <a href="aventura.html">juegos</a>.</div>
 </aside>
 
 <main>
@@ -229,6 +229,9 @@
     muy pequeña, la del <strong>bosón de Higgs</strong>. No necesitas conocimientos previos de física, solo curiosidad.</p>
   <div class="aviso info">Los datos son reales: colisiones protón-protón a 8 TeV registradas por CMS en 2012 y
     liberadas públicamente en el portal CERN Open Data.</div>
+  <div class="aviso puente">Esta parte da por hecho lo que viene en el <a href="index.html#escalas">resumen de la página de inicio</a>:
+    qué son los leptones, los bosones Z y W y el bosón de Higgs, y por qué se busca en 4 leptones. Si llegaste directo, léelo
+    primero (son unos 10 minutos).</div>
   <div class="cols cols-2">
     <div>
       <h3>¿Qué es el CERN?</h3>
@@ -245,14 +248,12 @@
   </div>
   <h3>Al terminar esta página podrás…</h3>
   <ul>
-    <li>Explicar qué son las partículas, el Modelo Estándar y el bosón de Higgs.</li>
     <li>Describir cómo un detector como CMS identifica electrones y muones.</li>
     <li>Explicar qué es una simulación Monte Carlo y para qué sirve.</li>
     <li>Aplicar cortes a datos reales (los leptones que midió CMS) y ver cómo aparece (o no) una señal.</li>
   </ul>
   <h2>Ir directo a una sección</h2>
   <div class="rejilla-botones">
-    <button class="btn" data-ir="fundamentos">🧩 Fundamentos</button>
     <button class="btn" data-ir="lhc">🔬 LHC y CMS</button>
     <button class="btn" data-ir="como-se-analiza">📐 Cómo se analiza un dato</button>
     <button class="btn" data-ir="montecarlo">🎲 Monte Carlo</button>
@@ -264,8 +265,7 @@
   <div class="tabla-wrap"><table>
     <thead><tr><th>Sección</th><th>¿Qué vas a hacer?</th></tr></thead>
     <tbody>
-      <tr><th>Antes de empezar (opcional)</th><td>Si nunca has estudiado partículas, recorre primero la <a href="aventura.html">Aventura del Modelo Estándar</a>: introducción interactiva, Modelo Estándar y minijuegos.</td></tr>
-      <tr><th>Fundamentos de la física de partículas</th><td>Conocer las partículas, el Modelo Estándar, los bosones Z y W y el Higgs.</td></tr>
+      <tr><th>Antes de empezar</th><td>Leer el <a href="index.html#escalas">resumen de fundamentos</a> de la página de inicio: partículas, Modelo Estándar, bosones Z y W y el Higgs.</td></tr>
       <tr><th>El LHC y el detector CMS</th><td>Ver cómo se producen las colisiones y cómo se detectan electrones y muones.</td></tr>
       <tr><th>Cómo se analiza un dato</th><td>Entender la masa invariante, el canal H → ZZ → 4 leptones, la estadística y los filtros de selección.</td></tr>
       <tr><th>Simulaciones Monte Carlo</th><td>Descubrir qué son las simulaciones, la señal, el fondo y los pesos.</td></tr>
@@ -274,128 +274,6 @@
       <tr><th>Descarga de datos y créditos</th><td>Bajar los datos y el código para repetirlo en tu computadora.</td></tr>
     </tbody>
   </table></div>
-</section>
-
-<!-- =================================================================================
-     SECCIÓN 2. FUNDAMENTOS
-     ================================================================================= -->
-<section class="pagina" id="fundamentos">
-  <h1>Fundamentos de la física de partículas</h1>
-  <div class="aviso puente">Este es un <strong>repaso rápido</strong> con lo que necesitas para el análisis. Si quieres
-    aprenderlo con calma y jugando, la <a href="aventura.html#introduccion">introducción interactiva</a> y el
-    <a href="aventura.html#modelo-estandar">Modelo Estándar interactivo</a> de la Aventura explican cada partícula, su carga,
-    su espín y su masa con minijuegos.</div>
-  <div class="tabs">
-    <div class="tablist">
-      <button>¿Qué son las partículas?</button><button>Leptones y cargas</button><button>El Modelo Estándar</button>
-      <button>Los bosones Z y W</button><button>El bosón de Higgs</button>
-    </div>
-
-    <div class="tabpanel">
-      <h2>¿Qué son las partículas?</h2>
-      <figure><img src="imagenes/atomo.png" alt="" style="width:720px"><figcaption>De la materia cotidiana a los quarks (tamaños aproximados).</figcaption></figure>
-      <p>Todo lo que ves está hecho de átomos. Un átomo tiene un núcleo (protones y neutrones) y
-        electrones a su alrededor. Pero los protones y neutrones tampoco son lo más pequeño: están
-        hechos de <strong>quarks</strong>, unidos por <strong>gluones</strong>. A las piezas que, hasta donde sabemos, ya no se
-        pueden dividir las llamamos <strong>partículas elementales</strong>.</p>
-      <p>Un protón, por ejemplo, es una partícula <strong>compuesta</strong>: dos quarks <em>up</em> y uno <em>down</em>, además de
-        gluones. El electrón, en cambio, es elemental.</p>
-      <h3>Los aceleradores son microscopios</h3>
-      <p>Para ver estructuras más pequeñas se necesita más energía. Por eso se construyen aceleradores:
-        al hacer chocar partículas con energías enormes, se puede <em>explorar</em> lo muy pequeño y <em>producir</em>
-        partículas nuevas, que existen solo un instante antes de desintegrarse.</p>
-      <p class="caption">GeV = gigaelectronvoltio, unidad de energía y de masa en física de partículas.
-        Un protón pesa casi 1 GeV (y 1 TeV = 1,000 GeV).</p>
-    </div>
-
-    <div class="tabpanel">
-      <h2>Leptones: electrones, muones y compañía</h2>
-      <p>Los <strong>leptones</strong> son partículas elementales que no sienten la fuerza fuerte. Hay tres 'sabores'
-        con carga eléctrica (electrón, muón, tau) y tres neutrinos, sin carga.</p>
-      <div class="tabla-wrap"><table>
-        <thead><tr><th></th><th>Carga</th><th>Masa</th><th>¿Qué pasa con ella?</th></tr></thead>
-        <tbody>
-          <tr><th>Electrón (e)</th><td>−1</td><td>0.511 MeV</td><td>Es estable: se detecta fácilmente en el rastreador y el calorímetro.</td></tr>
-          <tr><th>Muón (μ)</th><td>−1</td><td>105.7 MeV</td><td>Dura unos 2.2 microsegundos, pero a velocidades cercanas a la de la luz le alcanza para atravesar todo el detector.</td></tr>
-          <tr><th>Tau (τ)</th><td>−1</td><td>1.777 GeV</td><td>Se desintegra casi al instante (≈ 3×10⁻¹³ s): no la vemos directamente.</td></tr>
-          <tr><th>Neutrinos (ν)</th><td>0</td><td>casi cero</td><td>Casi no interactúa con la materia: escapa del detector sin dejar señal.</td></tr>
-        </tbody>
-      </table></div>
-      <p>Cada partícula tiene una <strong>antipartícula</strong> con la carga contraria: el positrón (+1) para el
-        electrón y el antimuón (+1) para el muón. En el detector CMS distinguimos ambos por hacia dónde
-        se curvan en el campo magnético.</p>
-      <div class="aviso info">La carga eléctrica se conserva. Un Higgs es neutro, así que si se desintegra en 4 leptones,
-        la suma de sus cargas debe ser cero: dos positivos y dos negativos.</div>
-    </div>
-
-    <div class="tabpanel">
-      <h2>El Modelo Estándar</h2>
-      <figure><img src="imagenes/modelo_estandar.png" alt="" style="width:720px"><figcaption>Las 17 partículas elementales del Modelo Estándar, con su masa y su carga.</figcaption></figure>
-      <p>Es la teoría que ordena todas las partículas elementales conocidas en dos grupos:</p>
-      <ul>
-        <li><strong>Fermiones</strong> (los ladrillos de la materia): 6 quarks y 6 leptones, en tres 'generaciones'
-          cada vez más pesadas. La materia ordinaria solo usa la primera (u, d, e).</li>
-        <li><strong>Bosones</strong> (transmiten las fuerzas): el fotón (electromagnetismo), los bosones W y Z (fuerza
-          débil) y los gluones (fuerza fuerte).</li>
-        <li>El <strong>bosón de Higgs</strong>, una partícula especial ligada a cómo las demás obtienen su masa.</li>
-      </ul>
-      <div class="aviso puente">🧩 Explora las 17 partículas una por una en el
-        <a href="aventura.html#modelo-estandar">Modelo Estándar interactivo</a> de la Aventura, con fichas y minijuegos de
-        carga eléctrica, carga de color, espín y masa.</div>
-      <details><summary>Lo que el Modelo Estándar todavía no explica</summary><div class="contenido"><ul>
-        <li><strong>La gravedad</strong>: no está incluida en el modelo.</li>
-        <li><strong>La materia oscura y la energía oscura</strong>: la materia ordinaria es solo ≈ 5 % del universo;
-          ≈ 27 % sería materia oscura y ≈ 68 % energía oscura.</li>
-        <li><strong>Las masas de los neutrinos</strong> y por qué hay más materia que antimateria.</li>
-      </ul></div></details>
-    </div>
-
-    <div class="tabpanel">
-      <h2>Los bosones Z y W</h2>
-      <p>Los bosones <strong>W</strong> (carga ±1, masa de unos 80 GeV) y <strong>Z</strong> (neutro, unos <strong>91 GeV</strong>) transmiten la
-        fuerza débil, responsable, por ejemplo, de ciertas desintegraciones radiactivas. Se descubrieron
-        en el CERN en 1983.</p>
-      <p>Ambos viven un instante muy corto y se desintegran enseguida. El Z se puede desintegrar en un par
-        de leptones de carga opuesta: alrededor de 3 de cada 100 veces en un electrón y un positrón, y otras
-        3 de cada 100 en un muón y un antimuón. Esos pares son los que buscamos.</p>
-      <p>Esto es importante porque el Higgs que buscamos se desintegra en <em>dos</em> bosones Z.</p>
-      <details><summary>¿Qué es una partícula 'virtual'?</summary><div class="contenido">
-        <p>Una partícula virtual es una que existe solo un instante y no tiene exactamente su masa
-          'normal'. Como el Higgs (125 GeV) pesa menos que dos Z juntos (≈ 182 GeV), una de las dos Z
-          tiene que ser virtual, con una masa menor. La llamamos Z*.</p>
-      </div></details>
-    </div>
-
-    <div class="tabpanel">
-      <h2>El bosón de Higgs</h2>
-      <p>Según el Modelo Estándar, las partículas elementales adquieren masa al interactuar con el
-        <strong>campo de Higgs</strong>, que llena todo el espacio. El bosón de Higgs es una pequeña vibración de ese campo,
-        igual que una ola es una vibración del mar.</p>
-      <figure><img src="imagenes/campo_higgs.png" alt="" style="width:720px"><figcaption>Esquema: el campo de Higgs tiene un valor distinto de cero en todo el espacio.</figcaption></figure>
-      <h3>Un poco de historia</h3>
-      <ul>
-        <li><strong>1964:</strong> varios físicos, entre ellos Peter Higgs, François Englert y Robert Brout, proponen el mecanismo.</li>
-        <li><strong>2012 (4 de julio):</strong> ATLAS y CMS anuncian el descubrimiento de una nueva partícula de unos <strong>125 GeV</strong>.</li>
-        <li><strong>2013:</strong> Peter Higgs y François Englert reciben el Premio Nobel de Física.</li>
-      </ul>
-      <h3>¿Qué lo hace especial?</h3>
-      <ul>
-        <li>Es la única partícula elemental conocida <strong>sin espín</strong> (espín 0).</li>
-        <li>Da masa a los bosones W y Z y a los quarks y leptones cargados.</li>
-        <li><strong>No</strong> explica toda la masa de la materia: la mayor parte de la masa de un protón viene de la
-          energía de la fuerza fuerte entre sus quarks, no del Higgs.</li>
-      </ul>
-      <h3>¿Cómo se desintegra?</h3>
-      <p>El Higgs vive una fracción minúscula de segundo (≈ 10⁻²² s) y no se ve directamente: lo
-        identificamos por las partículas en las que se desintegra.</p>
-      <figure><img src="imagenes/higgs_desintegraciones.png" alt="" style="width:720px"><figcaption>Cómo se desintegra un Higgs de 125 GeV (porcentajes aproximados).</figcaption></figure>
-      <p>El modo más frecuente (b b̄) está sepultado en ruido de fondo, mientras que el canal de 4 leptones
-        es muy raro pero muy limpio. Por eso lo usamos.</p>
-      <div class="aviso puente">⚛ En el <a href="aventura.html#higgs">módulo del bosón de Higgs</a> de la Aventura hay una
-        línea del tiempo del descubrimiento, la gráfica de ATLAS en dos fotones y las propiedades del Higgs explicadas una a una
-        (se abre al llegar a la Etapa 4).</div>
-    </div>
-  </div>
 </section>
 
 <!-- =================================================================================
